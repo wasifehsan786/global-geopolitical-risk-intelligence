@@ -1,0 +1,9 @@
+window_start,window_end,reported_transits,counter,what_is_counted,source_name,source_url
+2026-02-01,2026-02-28,3780,S&P Global Commodities at Sea,All ships (daily average of 135 in February),S&P Global,https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/033126-interview-human-life-concerns-prevent-hormuz-transits-says-columbia-ceo
+2026-03-01,2026-03-25,142,Lloyd's List Intelligence,All transits,USNI News,https://news.usni.org/2026/03/27/irgc-opens-tolled-passage-for-merchant-ships-in-strait-of-hormuz-transit-continues-to-trickle-through
+2026-03-23,2026-03-29,48,Lloyd's List Intelligence,Cargo ships and tankers over 10000 dwt,USNI News,https://news.usni.org/2026/03/31/hegseth-downplays-risk-of-sailing-through-strait-of-hormuz-as-merchant-traffic-sees-small-increase
+2026-07-08,2026-07-08,48,S&P Global Commodities at Sea,All ships; 36% sailing without AIS,S&P Global,https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/070826-strait-of-hormuz-oil-traffic-steady-after-attacks-as-imo-urges-caution
+2026-08-17,2026-08-23,114,Lloyd's List Intelligence,All transits incl. confirmed dark transits,USNI News,https://news.usni.org/?p=124840
+2026-11-16,2026-11-22,113,Lloyd's List Intelligence,Non-Iranian-linked transits (preliminary),Lloyd's List Intelligence,https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026
+2026-11-29,2026-12-09,372,US Central Command (via UANI),US-facilitated transits only,UANI,https://www.unitedagainstnucleariran.com/node/46657
+2026-12-05,2026-12-11,161,UKMTO,Independently corroborated transits,Tehran Times (UKMTO report),https://www.tehrantimes.com/news/533048

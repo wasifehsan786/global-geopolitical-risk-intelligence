@@ -1,0 +1,40 @@
+event_id,date,event,category,region,channel,chokepoint,source_name,source_url
+E01,2019-05-12,Four tankers sabotaged off Fujairah,Shipping attack,Gulf,Oil,Strait of Hormuz,Wikipedia,https://en.wikipedia.org/wiki/May_2019_Gulf_of_Oman_incident
+E02,2019-06-13,Two tankers attacked in the Gulf of Oman,Shipping attack,Gulf,Oil,Strait of Hormuz,Wikipedia,https://en.wikipedia.org/wiki/June_2019_Gulf_of_Oman_incident
+E03,2019-07-19,Iran seizes the tanker Stena Impero in Hormuz,Shipping attack,Gulf,Oil,Strait of Hormuz,Wikipedia,https://en.wikipedia.org/wiki/Stena_Impero
+E04,2019-09-14,Drone and missile attack on Abqaiq and Khurais oil plants,Energy infrastructure attack,Gulf,Oil,,Wikipedia,https://en.wikipedia.org/wiki/Abqaiq%E2%80%93Khurais_attack
+E05,2020-01-03,US strike kills Qasem Soleimani in Baghdad,Military strike,Gulf,Oil,Strait of Hormuz,Wikipedia,https://en.wikipedia.org/wiki/Assassination_of_Qasem_Soleimani
+E06,2020-03-09,Saudi-Russia oil price war after OPEC+ talks collapse,Supply policy,Global,Oil,,Wikipedia,https://en.wikipedia.org/wiki/2020_Russia%E2%80%93Saudi_Arabia_oil_price_war
+E07,2021-03-23,Ever Given grounds and blocks the Suez Canal for six days,Chokepoint blockage,Red Sea,Shipping,Suez Canal,Wikipedia,https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction
+E08,2022-02-24,Russia launches full-scale invasion of Ukraine,Military strike,Black Sea,Grain,Bosporus Strait,Wikipedia,https://en.wikipedia.org/wiki/Russian_invasion_of_Ukraine
+E09,2022-03-08,US bans imports of Russian oil; Brent peaks near $128,Sanctions,Global,Oil,,Wikipedia,https://en.wikipedia.org/wiki/International_sanctions_during_the_Russian_invasion_of_Ukraine
+E10,2022-07-22,Black Sea Grain Initiative signed in Istanbul,Trade agreement,Black Sea,Grain,Bosporus Strait,Wikipedia,https://en.wikipedia.org/wiki/Black_Sea_Grain_Initiative
+E11,2022-10-05,OPEC+ agrees a 2 million barrel a day output cut,Supply policy,Global,Oil,,Wikipedia,https://en.wikipedia.org/wiki/OPEC%2B
+E12,2022-12-05,EU embargo and G7 price cap on Russian seaborne crude,Sanctions,Global,Oil,Bosporus Strait,Wikipedia,https://en.wikipedia.org/wiki/Russian_oil_price_cap
+E13,2023-04-02,OPEC+ announces a surprise voluntary output cut,Supply policy,Global,Oil,,Wikipedia,https://en.wikipedia.org/wiki/OPEC%2B
+E14,2023-07-17,Russia withdraws from the Black Sea Grain Initiative,Trade agreement,Black Sea,Grain,Bosporus Strait,Wikipedia,https://en.wikipedia.org/wiki/Black_Sea_Grain_Initiative
+E15,2023-07-30,Panama Canal cuts daily transits to 32 during drought,Chokepoint blockage,Americas,Shipping,Panama Canal,Seatrade Maritime,https://www.seatrade-maritime.com/ship-operations/panama-canal-to-reduce-daily-vessel-transits-due-to-drought
+E16,2023-10-07,Hamas attack on Israel starts the Gaza war,Military strike,Middle East,Oil,,Wikipedia,https://en.wikipedia.org/wiki/October_7_attacks
+E17,2023-11-19,Houthis seize the car carrier Galaxy Leader in the Red Sea,Shipping attack,Red Sea,Shipping,Bab el-Mandeb Strait,Wikipedia,https://en.wikipedia.org/wiki/Galaxy_Leader_hijacking
+E18,2023-12-18,Major carriers pause Red Sea transits; Operation Prosperity Guardian launched,Shipping attack,Red Sea,Shipping,Bab el-Mandeb Strait,Wikipedia,https://en.wikipedia.org/wiki/Operation_Prosperity_Guardian
+E19,2024-01-12,US and UK strike Houthi targets in Yemen,Military strike,Red Sea,Shipping,Bab el-Mandeb Strait,Wikipedia,https://en.wikipedia.org/wiki/Operation_Poseidon_Archer
+E20,2024-04-13,Iran launches drones and missiles at Israel,Military strike,Middle East,Oil,Strait of Hormuz,Wikipedia,https://en.wikipedia.org/wiki/April_2024_Iranian_strikes_on_Israel
+E21,2024-10-01,Iran fires ballistic missiles at Israel,Military strike,Middle East,Oil,Strait of Hormuz,Wikipedia,https://en.wikipedia.org/wiki/October_2024_Iranian_strikes_on_Israel
+E22,2025-01-10,US sanctions Russian oil producers and 183 tankers,Sanctions,Global,Oil,,Wikipedia,https://en.wikipedia.org/wiki/International_sanctions_during_the_Russian_invasion_of_Ukraine
+E23,2025-04-02,US announces broad reciprocal tariffs,Trade policy,Global,FX,,Wikipedia,https://en.wikipedia.org/wiki/Liberation_Day_tariffs
+E24,2025-05-07,India and Pakistan exchange strikes,Military strike,South Asia,FX,,Wikipedia,https://en.wikipedia.org/wiki/2025_India%E2%80%93Pakistan_conflict
+E25,2025-06-13,Israel strikes Iran; the twelve-day war begins,Military strike,Middle East,Oil,Strait of Hormuz,Wikipedia,https://en.wikipedia.org/wiki/Iran%E2%80%93Israel_war
+E26,2025-06-22,US strikes Iranian nuclear sites,Military strike,Middle East,Oil,Strait of Hormuz,Wikipedia,https://en.wikipedia.org/wiki/United_States_strikes_on_Iranian_nuclear_sites
+E27,2025-07-07,Houthis sink the bulk carriers Magic Seas and Eternity C,Shipping attack,Red Sea,Shipping,Bab el-Mandeb Strait,Wikipedia,https://en.wikipedia.org/wiki/Red_Sea_crisis
+E28,2025-10-22,US sanctions Rosneft and Lukoil,Sanctions,Global,Oil,,Wikipedia,https://en.wikipedia.org/wiki/International_sanctions_during_the_Russian_invasion_of_Ukraine
+E29,2026-02-28,US and Israel strike Iran; war begins,Military strike,Gulf,Oil,Strait of Hormuz,Al Jazeera,https://www.aljazeera.com/news/2026/2/28/us-israel-bomb-iran-a-timeline-of-talks-and-threats-leading-up-to-attacks
+E30,2026-03-01,Tanker traffic through Hormuz halts,Chokepoint blockage,Gulf,Oil,Strait of Hormuz,S&P Global,https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/030126-oil-tanker-traffic-halts-in-strait-of-hormuz-amid-gulf-strikes-cas
+E31,2026-03-22,Iran says Hormuz is open only to non-hostile ships and charges tolls,Chokepoint blockage,Gulf,Oil,Strait of Hormuz,USNI News,https://news.usni.org/2026/03/27/irgc-opens-tolled-passage-for-merchant-ships-in-strait-of-hormuz-transit-continues-to-trickle-through
+E32,2026-04-07,US strikes Kharg Island; two-week ceasefire agreed,Military strike,Gulf,Oil,Strait of Hormuz,Express Tribune,https://tribune.com.pk/story/2613315/timeline-how-the-us-israel-war-with-iran-unfolded-over-108-days
+E33,2026-04-13,US imposes a naval blockade on Iranian ports,Sanctions,Gulf,Oil,Strait of Hormuz,ABC News,https://www.goodmorningamerica.com/news/story/4-phases-iran-war-key-moments-start-epic-132703824
+E34,2026-05-03,US launches Project Freedom to escort ships through Hormuz,Military strike,Gulf,Shipping,Strait of Hormuz,PBS NewsHour,https://pbs.org/newshour/world/u-s-says-2-merchant-ships-have-crossed-the-strait-of-hormuz-as-navy-helps-to-restore-shipping-traffic
+E35,2026-06-17,Interim US-Iran agreement signed,Trade agreement,Gulf,Oil,Strait of Hormuz,Boston Globe (AP),https://www.bostonglobe.com/2026/07/08/nation/iran-war-talks-timeline/
+E36,2026-07-06,Ukraine launches a maritime drone campaign against Russia-linked shipping,Shipping attack,Black Sea,Grain,Bosporus Strait,Marine Link (BIMCO),https://www.marinelink.com/news/dirty-tanker-vessel-loadings-drop-541804
+E37,2026-07-07,Ships struck in Hormuz; US resumes strikes and oil sanctions,Military strike,Gulf,Oil,Strait of Hormuz,Boston Globe (AP),https://www.bostonglobe.com/2026/07/08/nation/iran-war-talks-timeline/
+E38,2026-08-08,Turkey restricts commercial ship traffic into the Black Sea,Chokepoint blockage,Black Sea,Grain,Bosporus Strait,gCaptain (Bloomberg),https://gcaptain.com/turkey-restricts-black-sea-ship-traffic-after-surge-in-attacks/
+E39,2026-12-16,Wave of attacks on at least eight tankers around Hormuz,Shipping attack,Gulf,Oil,Strait of Hormuz,ShipUniverse,https://www.shipuniverse.com/news/friday-strait-of-hormuz-update/

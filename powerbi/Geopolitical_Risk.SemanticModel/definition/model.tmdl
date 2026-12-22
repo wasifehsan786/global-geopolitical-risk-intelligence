@@ -1,0 +1,58 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["_Measures","Events","Chokepoints","Transits","ShipTypes","Diversion","AISGap","EventPrices","EventCommodities","Prices","Commodities","CountryYear","CountryMonth","PakMonthly","PakEstimates","PakBacktest","PakBaseline","MartsUrl"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
+ref table Dates
+ref table Countries
+ref table Series
+ref table Periods
+ref table Steps
+ref table 'Oil shock'
+ref table 'Freight rise'
+ref table 'Freight share'
+ref table 'Rupee fall'
+ref table Events
+ref table Chokepoints
+ref table Transits
+ref table ShipTypes
+ref table Diversion
+ref table AISGap
+ref table EventPrices
+ref table EventCommodities
+ref table Prices
+ref table Commodities
+ref table CountryYear
+ref table CountryMonth
+ref table PakMonthly
+ref table PakEstimates
+ref table PakBacktest
+ref table PakBaseline
+ref table DateTableTemplate_36c6f005-0acc-4333-aedb-f22ac1b25305
+ref table LocalDateTable_7b26bd58-da45-4a57-b553-65d4aa60884f
+ref table LocalDateTable_a06da764-49d6-419b-a857-2c6152e9646d
+ref table LocalDateTable_7e15450a-bb52-4db4-8729-305179a80cd3
+ref table LocalDateTable_daf88aaf-4459-408c-a7af-5d186fc2b5d6
+ref table LocalDateTable_330b334b-1ab2-4473-9c8c-97910098cfa3
+ref table LocalDateTable_b7e6a661-57bd-4d60-bc97-98e853f8734d
+ref table LocalDateTable_1853f3e9-cbe2-45d4-98bb-d5faf50eb5b4
+ref table LocalDateTable_e0c7b616-497c-4540-afa7-853ed0860aed
+ref table LocalDateTable_c8fbf76d-ab0b-4e9e-ac78-410723c0833b
+ref table LocalDateTable_f298acb1-7bd2-4ad1-9611-5e4817faf62c
+ref table LocalDateTable_f4fc2195-036d-4f45-9118-5440e1746a3c
+ref table LocalDateTable_e9f7925e-1848-4c35-a59c-21646939fe32
+ref table LocalDateTable_af29b2a2-b8d9-4af6-af50-858930c1b2ab
+ref table LocalDateTable_44c72cfa-6e55-4a23-888a-205ecd4acc6a
+
+ref cultureInfo en-US
+

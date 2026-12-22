@@ -1,0 +1,13 @@
+table 'Rupee fall'
+	lineageTag: 3ac783d6-6539-594a-8a7e-d9a935f71eb8
+
+	column 'Rupee fall'
+		formatString: 0
+		lineageTag: 0b0f1b59-80ee-5001-ae8d-e7e048d2c340
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Rupee fall' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 30, 5 )
+

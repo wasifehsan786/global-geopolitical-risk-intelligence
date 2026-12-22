@@ -1,0 +1,102 @@
+table Transits
+	lineageTag: f965b4f8-0727-5e24-8aa3-599e3de54d08
+
+	column chokepoint_id
+		dataType: string
+		isHidden
+		lineageTag: 0b1ae02a-14b1-5424-9a49-b9b6d757b525
+		summarizeBy: none
+		sourceColumn: chokepoint_id
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 5cfd1570-034c-5e19-a8c7-94af360e4006
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column n_total
+		dataType: int64
+		formatString: #,0
+		lineageTag: c72d0f81-beb8-5a83-aaa6-7e67519fd1df
+		summarizeBy: sum
+		sourceColumn: n_total
+
+	column n_tanker
+		dataType: int64
+		formatString: #,0
+		lineageTag: e8ba4de5-66ae-5a15-84a3-358bcca1dba0
+		summarizeBy: sum
+		sourceColumn: n_tanker
+
+	column n_container
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6a32a680-b2b3-5d2d-b15d-16f087c6c4b4
+		summarizeBy: sum
+		sourceColumn: n_container
+
+	column n_dry_bulk
+		dataType: int64
+		formatString: #,0
+		lineageTag: 265da400-02aa-5190-a550-a89de0c0b099
+		summarizeBy: sum
+		sourceColumn: n_dry_bulk
+
+	column transits_7d
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 79920a42-d49f-5ef9-8dd2-a65ac4179fee
+		summarizeBy: none
+		sourceColumn: transits_7d
+
+	column tankers_7d
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1ec67b58-74ea-53ce-b0b6-26eaa59c5a66
+		summarizeBy: none
+		sourceColumn: tankers_7d
+
+	column normal_daily
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0f0ff273-c51f-5fa3-b6df-6971c70e427a
+		summarizeBy: none
+		sourceColumn: normal_daily
+
+	column normal_tanker
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0394455e-ae56-5c4c-b9ba-59c8daa54fd6
+		summarizeBy: none
+		sourceColumn: normal_tanker
+
+	column pct_vs_normal
+		dataType: double
+		formatString: 0.0
+		lineageTag: 19d474d8-35ad-5529-9649-3d6c17dcd4f8
+		summarizeBy: none
+		sourceColumn: pct_vs_normal
+
+	column tanker_pct_vs_normal
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8ec363ab-68cc-5f87-bde9-01ac605a6cf2
+		summarizeBy: none
+		sourceColumn: tanker_pct_vs_normal
+
+	partition Transits = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_chokepoint_daily.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"chokepoint_id", "date", "n_total", "n_tanker", "n_container", "n_dry_bulk", "transits_7d", "tankers_7d", "normal_daily", "normal_tanker", "pct_vs_normal", "tanker_pct_vs_normal"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"chokepoint_id", type text}, {"date", type date}, {"n_total", Int64.Type}, {"n_tanker", Int64.Type}, {"n_container", Int64.Type}, {"n_dry_bulk", Int64.Type}, {"transits_7d", type number}, {"tankers_7d", type number}, {"normal_daily", type number}, {"normal_tanker", type number}, {"pct_vs_normal", type number}, {"tanker_pct_vs_normal", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

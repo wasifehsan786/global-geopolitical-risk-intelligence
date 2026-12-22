@@ -1,0 +1,26 @@
+table Countries
+	lineageTag: 354c3d1b-dd3e-5d6a-90e7-0fb2a3f90c76
+
+	column iso3
+		isHidden
+		lineageTag: 6bd4e194-5768-534e-abd7-affb5626ebae
+		summarizeBy: none
+		sourceColumn: [iso3]
+
+	column Country
+		lineageTag: e5976832-024a-5a0f-9210-db8c8fb825f6
+		summarizeBy: none
+		sourceColumn: [Country]
+		sortByColumn: Order
+
+	column Order
+		isHidden
+		formatString: 0
+		lineageTag: bf3cbbb9-7e4c-54e4-b02f-0677d43f62e4
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition Countries = calculated
+		mode: import
+		source = DATATABLE ( "iso3", STRING, "Country", STRING, "Order", INTEGER, { { "PAK", "Pakistan", 1 }, { "IND", "India", 2 }, { "JPN", "Japan", 3 }, { "CHN", "China", 4 }, { "DEU", "Germany", 5 }, { "GBR", "United Kingdom", 6 }, { "USA", "United States", 7 }, { "SAU", "Saudi Arabia", 8 }, { "ARE", "UAE", 9 } } )
+

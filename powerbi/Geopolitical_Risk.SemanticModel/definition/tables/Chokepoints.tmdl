@@ -1,0 +1,64 @@
+table Chokepoints
+	lineageTag: 393950ec-55f2-5728-9e18-c580db3b03ef
+
+	column chokepoint_id
+		dataType: string
+		isHidden
+		lineageTag: 896f3e95-c4c4-5528-bb44-4f73f3cf44b7
+		summarizeBy: none
+		sourceColumn: chokepoint_id
+
+	column chokepoint
+		dataType: string
+		lineageTag: 79227306-58ec-589c-8b2f-fb98b924de7d
+		summarizeBy: none
+		sourceColumn: chokepoint
+
+	column lat
+		dataType: double
+		formatString: 0.0
+		lineageTag: 21dcab71-a521-5427-8ba1-69da5f54e618
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat
+
+	column lon
+		dataType: double
+		formatString: 0.0
+		lineageTag: 893ac9e9-81a8-5466-a8b7-5283c65000e5
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: lon
+
+	column top_cargo
+		dataType: string
+		lineageTag: 1573942e-0446-59df-9542-af6bec2755d3
+		summarizeBy: none
+		sourceColumn: top_cargo
+
+	column is_focus
+		dataType: boolean
+		lineageTag: 555a10d2-7daa-551f-a01e-bc60d7ac0ef2
+		summarizeBy: none
+		sourceColumn: is_focus
+
+	column focus_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9351c885-9fc7-5437-a39c-f8116e83a474
+		summarizeBy: none
+		sourceColumn: focus_order
+
+	partition Chokepoints = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "dim_chokepoint.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"chokepoint_id", "chokepoint", "lat", "lon", "top_cargo", "is_focus", "focus_order"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"chokepoint_id", type text}, {"chokepoint", type text}, {"lat", type number}, {"lon", type number}, {"top_cargo", type text}, {"is_focus", type logical}, {"focus_order", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,110 @@
+relationship 5b6728cc-3bd2-5908-900f-3cb43bbec17f
+	fromColumn: Transits.chokepoint_id
+	toColumn: Chokepoints.chokepoint_id
+
+relationship f9271585-c009-578a-8a14-14a56e5b6944
+	fromColumn: Transits.date
+	toColumn: Dates.Date
+
+relationship a9efd74e-802e-5a29-8d24-2c51c8aa4e64
+	fromColumn: ShipTypes.chokepoint_id
+	toColumn: Chokepoints.chokepoint_id
+
+relationship 98d3900b-b9cf-5fda-8f09-b24e78f95693
+	fromColumn: EventPrices.event_id
+	toColumn: Events.event_id
+
+relationship 47b4d624-2de2-55a8-ac01-44254cab35c4
+	fromColumn: EventPrices.series_id
+	toColumn: Series.series_id
+
+relationship 6a694033-2eb3-5018-afe5-e7487cefd1a2
+	fromColumn: EventCommodities.event_id
+	toColumn: Events.event_id
+
+relationship d2760696-46bb-52ea-88a9-32945f28bc46
+	fromColumn: Prices.date
+	toColumn: Dates.Date
+
+relationship 5acc9092-9cb4-5259-80f7-3db301c0eb7a
+	fromColumn: Prices.series_id
+	toColumn: Series.series_id
+
+relationship 3090c344-2756-5821-930b-76ac35a4acb5
+	fromColumn: CountryYear.iso3
+	toColumn: Countries.iso3
+
+relationship b0b4035f-987d-5f40-8fc3-f4533fe8e579
+	fromColumn: CountryMonth.iso3
+	toColumn: Countries.iso3
+
+relationship 6cb2f17e-d1f8-40cf-8f62-b858e6fd8a0a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dates.Date
+	toColumn: LocalDateTable_7b26bd58-da45-4a57-b553-65d4aa60884f.Date
+
+relationship 30497e43-0a45-4fc9-b00e-3650374b72b8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dates.Month
+	toColumn: LocalDateTable_a06da764-49d6-419b-a857-2c6152e9646d.Date
+
+relationship 1edb1539-d921-40e4-ac49-12075bd6e326
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Events.date
+	toColumn: LocalDateTable_7e15450a-bb52-4db4-8729-305179a80cd3.Date
+
+relationship ba9790f6-c97b-48e2-a824-99339a324588
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ShipTypes.month
+	toColumn: LocalDateTable_daf88aaf-4459-408c-a7af-5d186fc2b5d6.Date
+
+relationship 0b213f43-5dc7-42cb-821d-ceb22ec87726
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Diversion.month
+	toColumn: LocalDateTable_330b334b-1ab2-4473-9c8c-97910098cfa3.Date
+
+relationship fce67893-c0d0-4e1a-b9bd-4d714b8be274
+	joinOnDateBehavior: datePartOnly
+	fromColumn: AISGap.window_start
+	toColumn: LocalDateTable_b7e6a661-57bd-4d60-bc97-98e853f8734d.Date
+
+relationship caa96a47-b552-48d7-a699-70f0aba935ea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: AISGap.window_end
+	toColumn: LocalDateTable_1853f3e9-cbe2-45d4-98bb-d5faf50eb5b4.Date
+
+relationship 5b9a748c-dcb0-4203-931d-256f0017d33f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EventPrices.end_date
+	toColumn: LocalDateTable_e0c7b616-497c-4540-afa7-853ed0860aed.Date
+
+relationship 68a9f419-a136-4217-94ea-41bf34a3d9f0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Commodities.month
+	toColumn: LocalDateTable_c8fbf76d-ab0b-4e9e-ac78-410723c0833b.Date
+
+relationship c6b3a487-449f-4738-aa20-a55d9ea67759
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CountryMonth.month
+	toColumn: LocalDateTable_f298acb1-7bd2-4ad1-9611-5e4817faf62c.Date
+
+relationship 11e34232-6665-4107-b791-f74731be0b43
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PakMonthly.month
+	toColumn: LocalDateTable_f4fc2195-036d-4f45-9118-5440e1746a3c.Date
+
+relationship e9ca45fa-8abc-477b-9fdd-56ecbde9395a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PakEstimates.first_month
+	toColumn: LocalDateTable_e9f7925e-1848-4c35-a59c-21646939fe32.Date
+
+relationship cc6c452f-3501-45c0-aca9-8a07c06321d2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PakEstimates.last_month
+	toColumn: LocalDateTable_af29b2a2-b8d9-4af6-af50-858930c1b2ab.Date
+
+relationship 86561f4c-c66c-4f6d-bf88-f24776fe5ccb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PakBacktest.month
+	toColumn: LocalDateTable_44c72cfa-6e55-4a23-888a-205ecd4acc6a.Date
+

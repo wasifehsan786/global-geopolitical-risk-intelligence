@@ -1,0 +1,752 @@
+table _Measures
+	lineageTag: 3929c250-d7d5-558f-800e-6405411cf4a9
+
+	/// Dated Brent spot, US dollars a barrel (EIA via FRED). Runs above the futures prices quoted in news.
+	measure Brent = CALCULATE ( AVERAGE ( Prices[value] ), Prices[series_id] = "DCOILBRENTEU" )
+		formatString: $#,0.0
+		displayFolder: 1 Prices
+		lineageTag: 80445549-e847-5bfc-a1d7-36a132f4c4ae
+
+	measure 'Last Price Date' = CALCULATE ( MAX ( Prices[date] ), REMOVEFILTERS ( Prices ), REMOVEFILTERS ( Dates ), Prices[series_id] = "DCOILBRENTEU" )
+		formatString: dd mmm yyyy
+		displayFolder: 1 Prices
+		lineageTag: 3ec4b8d8-66e6-5f2b-a481-33f44073f5e0
+
+	measure 'Brent Latest' = VAR d = [Last Price Date] RETURN CALCULATE ( [Brent], REMOVEFILTERS ( Dates ), Prices[date] = d )
+		formatString: $#,0.0
+		displayFolder: 1 Prices
+		lineageTag: 9f24898f-57c6-535b-b9ce-16bb38ee1d9f
+
+	/// Last close before the US-Israeli strikes on Iran (27 Feb 2026).
+	measure 'Brent Pre-war' = CALCULATE ( [Brent], REMOVEFILTERS ( Dates ), Prices[date] = DATE ( 2026, 2, 27 ) )
+		formatString: $#,0.0
+		displayFolder: 1 Prices
+		lineageTag: df5a6c6c-af6e-57cf-93ac-911302741ce8
+
+	measure 'Brent vs Pre-war' = DIVIDE ( [Brent Latest], [Brent Pre-war] ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 1 Prices
+		lineageTag: f46ce706-40ac-5a0f-8329-c056b86fa9f3
+
+	measure 'Brent Peak 2026' = CALCULATE ( MAX ( Prices[value] ), REMOVEFILTERS ( Dates ), Prices[series_id] = "DCOILBRENTEU", Prices[date] > DATE ( 2026, 2, 27 ) )
+		formatString: $#,0.0
+		displayFolder: 1 Prices
+		lineageTag: 4b479750-6621-50a0-82f0-1d1946c8855a
+
+	/// 1 on days with a logged event, so the event shows as a thin red rule on the timeline.
+	measure 'Event Marker' = VAR d = MAX ( Dates[Date] ) VAR n = CALCULATE ( COUNTROWS ( Events ), Events[date] = d ) RETURN IF ( n > 0, 1 )
+		formatString: 0
+		displayFolder: 1 Prices
+		lineageTag: 9c65540e-8278-5eef-a71b-f24af68fd9e9
+
+	/// Monthly price, February 2026 = 100.
+	measure 'Price Index Feb26' = VAR b = CALCULATE ( AVERAGE ( Commodities[price] ), REMOVEFILTERS ( Commodities[month] ), Commodities[month] = DATE ( 2026, 2, 1 ) ) RETURN DIVIDE ( AVERAGE ( Commodities[price] ), b ) * 100
+		formatString: 0
+		displayFolder: 1 Prices
+		lineageTag: cb0a3350-a274-53f6-84fe-99adaf87a4e0
+
+	measure 'Last Transit Date' = CALCULATE ( MAX ( Transits[date] ), REMOVEFILTERS ( Transits ), REMOVEFILTERS ( Dates ) )
+		formatString: dd mmm yyyy
+		displayFolder: 2 Chokepoints
+		lineageTag: 51232515-f2da-5354-91ec-7edc991b0d0f
+
+	/// Ships a day, seven-day average (IMF PortWatch, from AIS).
+	measure 'Transits 7d' = AVERAGE ( Transits[transits_7d] )
+		formatString: #,0
+		displayFolder: 2 Chokepoints
+		lineageTag: f83f5a84-5480-5de3-9bf2-74830894e818
+
+	measure 'Tankers 7d' = AVERAGE ( Transits[tankers_7d] )
+		formatString: #,0
+		displayFolder: 2 Chokepoints
+		lineageTag: d0753c41-2b98-5c5a-8681-aebce7c40f27
+
+	/// Average ships a day, Jan–Oct 2023.
+	measure 'Normal Daily' = AVERAGE ( Transits[normal_daily] )
+		formatString: #,0
+		displayFolder: 2 Chokepoints
+		lineageTag: 835a07a9-5a64-5573-9a55-f9ef81416baf
+
+	/// Latest seven-day transits against the Jan–Oct 2023 normal.
+	measure 'Now vs Normal' = VAR d = [Last Transit Date] RETURN CALCULATE ( DIVIDE ( SUM ( Transits[transits_7d] ), SUM ( Transits[normal_daily] ) ), REMOVEFILTERS ( Dates ), Transits[date] = d ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 2 Chokepoints
+		lineageTag: 8dc9af75-795a-5bb2-af08-5a8bfcba6240
+
+	measure 'Now 7d' = VAR d = [Last Transit Date] RETURN CALCULATE ( SUM ( Transits[transits_7d] ), REMOVEFILTERS ( Dates ), Transits[date] = d )
+		formatString: #,0
+		displayFolder: 2 Chokepoints
+		lineageTag: 6e6b2745-acca-591d-b389-5e538dd3f3c6
+
+	measure 'Tankers vs Normal' = VAR d = [Last Transit Date] RETURN CALCULATE ( DIVIDE ( SUM ( Transits[tankers_7d] ), SUM ( Transits[normal_tanker] ) ), REMOVEFILTERS ( Dates ), Transits[date] = d ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 2 Chokepoints
+		lineageTag: ea49b4f2-b9a5-5843-8c01-35fc4635cbb0
+
+	measure 'Period vs Normal' = DIVIDE ( SUM ( Transits[n_total] ), SUM ( Transits[normal_daily] ) ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 2 Chokepoints
+		lineageTag: 39ef2665-107d-5b4a-afe2-d16a09f8689b
+
+	measure 'CP Colour' = VAR v = [Now vs Normal] RETURN SWITCH ( TRUE (), ISBLANK ( v ), "#5F7385", v <= -0.5, "#E3120B", v <= -0.15, "#F2A65A", v >= 0.15, "#7FB3D1", "#3F6E8C" )
+		displayFolder: 2 Chokepoints
+		lineageTag: 2441c26e-f9ff-54ea-9039-343e172591d1
+
+	measure 'Hormuz Now' = CALCULATE ( [Now vs Normal], Chokepoints[chokepoint] = "Strait of Hormuz" )
+		formatString: +0%;-0%;0%
+		displayFolder: 2 Chokepoints
+		lineageTag: a0fe240e-7dc8-56fd-ba5f-b79820328a8b
+
+	measure 'Bab Now' = CALCULATE ( [Now vs Normal], Chokepoints[chokepoint] = "Bab el-Mandeb Strait" )
+		formatString: +0%;-0%;0%
+		displayFolder: 2 Chokepoints
+		lineageTag: 214d640c-c5f7-5c54-8b95-b4b1f00dd84f
+
+	measure 'Suez Now' = CALCULATE ( [Now vs Normal], Chokepoints[chokepoint] = "Suez Canal" )
+		formatString: +0%;-0%;0%
+		displayFolder: 2 Chokepoints
+		lineageTag: 5b309069-7258-592e-8361-9597aa960f3e
+
+	measure 'Cape Now' = CALCULATE ( [Now vs Normal], Chokepoints[chokepoint] = "Cape of Good Hope" )
+		formatString: +0%;-0%;0%
+		displayFolder: 2 Chokepoints
+		lineageTag: 8168c6fe-2bba-5a1c-8748-aabb8dad3dab
+
+	measure 'Bosporus Now' = CALCULATE ( [Now vs Normal], Chokepoints[chokepoint] = "Bosporus Strait" )
+		formatString: +0%;-0%;0%
+		displayFolder: 2 Chokepoints
+		lineageTag: ade02144-a37d-590e-bae0-969a3e8f3961
+
+	measure 'Hormuz 7d' = CALCULATE ( [Now 7d], Chokepoints[chokepoint] = "Strait of Hormuz" )
+		formatString: #,0
+		displayFolder: 2 Chokepoints
+		lineageTag: 958d5cd4-c571-57cc-adb9-9c18aa271435
+
+	measure Lat = AVERAGE ( Chokepoints[lat] )
+		formatString: 0.0
+		displayFolder: 2 Chokepoints
+		lineageTag: e835dc0f-3824-5091-b241-5962a249b75b
+
+	measure Lon = AVERAGE ( Chokepoints[lon] )
+		formatString: 0.0
+		displayFolder: 2 Chokepoints
+		lineageTag: a90ed9df-b7ea-56da-af9c-66550a1ce747
+
+	/// Average ships a day in the month.
+	measure 'Ships by Type' = SUM ( ShipTypes[avg_daily_transits] )
+		formatString: #,0
+		displayFolder: 2 Chokepoints
+		lineageTag: 852f69b2-5ecd-551d-ab69-7d2d030e2f5f
+
+	/// Ships a day: Bab el-Mandeb for the Red Sea route, Cape of Good Hope for the long way round.
+	measure 'Route Level' = VAR p = SELECTEDVALUE ( Periods[Period] ) RETURN SWITCH ( p, "Jan–Oct 2023", CALCULATE ( AVERAGE ( Diversion[avg_daily] ), Diversion[month] <= DATE ( 2023, 10, 1 ), Diversion[month] >= DATE ( 2023, 1, 1 ) ), "2024", CALCULATE ( AVERAGE ( Diversion[avg_daily] ), YEAR ( Diversion[month] ) = 2024 ), "2025", CALCULATE ( AVERAGE ( Diversion[avg_daily] ), YEAR ( Diversion[month] ) = 2025 ), "2026", CALCULATE ( AVERAGE ( Diversion[avg_daily] ), YEAR ( Diversion[month] ) = 2026 ) )
+		formatString: #,0
+		displayFolder: 2 Chokepoints
+		lineageTag: d2ac8b85-7dc9-585b-8368-7c6a6cb1776c
+
+	/// Independent count: Lloyd's List, S&P, UKMTO or CENTCOM.
+	measure 'Reported per Day' = AVERAGE ( AISGap[reported_per_day] )
+		formatString: #,0.0
+		displayFolder: 2 Chokepoints
+		lineageTag: ff99b6f7-30a2-54c9-970f-f5a8b2293e03
+
+	/// AIS-based count for the same days.
+	measure 'PortWatch per Day' = AVERAGE ( AISGap[portwatch_per_day] )
+		formatString: #,0.0
+		displayFolder: 2 Chokepoints
+		lineageTag: 47f8b6bd-02b1-570c-b653-f1bb22512bc2
+
+	/// Share of reported transits that AIS data captured.
+	measure 'PortWatch Share' = AVERAGE ( AISGap[portwatch_share_pct] ) / 100
+		formatString: 0%
+		displayFolder: 2 Chokepoints
+		lineageTag: 0c225668-84d8-58ad-a6c3-0f0a11af09da
+
+	measure 'Sel Event' = IF ( HASONEVALUE ( Events[event_id] ), VALUES ( Events[event_id] ), "E30" )
+		displayFolder: 3 Events
+		lineageTag: 909ce19a-15d4-58dc-9830-fad202844e61
+
+	measure 'Sel Event Label' = LOOKUPVALUE ( Events[Dated event], Events[event_id], [Sel Event] )
+		displayFolder: 3 Events
+		lineageTag: 821fabc7-7789-59f0-b2b0-2d8d25ad93cd
+
+	measure 'Events Logged' = COUNTROWS ( Events )
+		formatString: 0
+		displayFolder: 3 Events
+		lineageTag: 06357c1d-2665-54a2-8686-684f8f98286f
+
+	/// Events after which Brent moved more than 1.96 times its normal five-day range.
+	measure 'Events Unusual' = CALCULATE ( DISTINCTCOUNT ( EventPrices[event_id] ), EventPrices[unusual] = TRUE (), EventPrices[series_id] = "DCOILBRENTEU", EventPrices[horizon_n] = 5 )
+		formatString: 0
+		displayFolder: 3 Events
+		lineageTag: b1cf0f19-8c5d-54b7-887d-9708a98599b3
+
+	/// Brent change from the last close before the event to five trading days after.
+	measure 'Brent 5d' = CALCULATE ( AVERAGE ( EventPrices[pct_change] ), EventPrices[series_id] = "DCOILBRENTEU", EventPrices[horizon_n] = 5 ) / 100
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Events
+		lineageTag: b3ce6c19-01fa-54fb-89bc-89810830b4e7
+
+	/// Move divided by Brent's normal five-day range before the event. Beyond ±1.96 is unusual.
+	measure 'Brent z 5d' = CALCULATE ( AVERAGE ( EventPrices[z] ), EventPrices[series_id] = "DCOILBRENTEU", EventPrices[horizon_n] = 5 )
+		formatString: +0.0;-0.0
+		displayFolder: 3 Events
+		lineageTag: a437ccf6-6ad4-5108-a228-819c156fda8f
+
+	measure 'Brent z Size' = ABS ( [Brent z 5d] ) + 0.5
+		formatString: 0.0
+		displayFolder: 3 Events
+		lineageTag: b88fe123-aa45-5a9a-883d-f66170246669
+
+	measure 'Event Dot Colour' = IF ( ABS ( [Brent z 5d] ) >= 1.96, "#E3120B", "#7FB3D1" )
+		displayFolder: 3 Events
+		lineageTag: 0f05380b-ac6f-557b-8c41-84b9a501ba8d
+
+	measure 'Move 1d' = CALCULATE ( CALCULATE ( AVERAGE ( EventPrices[pct_change] ), EventPrices[horizon_n] = 1 ), REMOVEFILTERS ( Events ), TREATAS ( { [Sel Event] }, Events[event_id] ) ) / 100
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Events
+		lineageTag: 651c7498-1df7-5112-b01d-5b74f1294496
+
+	measure 'Move 5d' = CALCULATE ( CALCULATE ( AVERAGE ( EventPrices[pct_change] ), EventPrices[horizon_n] = 5 ), REMOVEFILTERS ( Events ), TREATAS ( { [Sel Event] }, Events[event_id] ) ) / 100
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Events
+		lineageTag: 035e0aae-05e2-57fa-ba2b-6c450f0effb7
+
+	measure 'Move 20d' = CALCULATE ( CALCULATE ( AVERAGE ( EventPrices[pct_change] ), EventPrices[horizon_n] = 20 ), REMOVEFILTERS ( Events ), TREATAS ( { [Sel Event] }, Events[event_id] ) ) / 100
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Events
+		lineageTag: 36bc01f4-a1ff-5798-b31d-a9b6bd6f43ac
+
+	measure 'Move 1m' = CALCULATE ( CALCULATE ( AVERAGE ( EventCommodities[pct_change] ), EventCommodities[horizon_n] = 1 ), REMOVEFILTERS ( Events ), TREATAS ( { [Sel Event] }, Events[event_id] ) ) / 100
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Events
+		lineageTag: 7ae868ae-d41a-50e3-83b8-d4b4a7b88ad2
+
+	measure 'Move 3m' = CALCULATE ( CALCULATE ( AVERAGE ( EventCommodities[pct_change] ), EventCommodities[horizon_n] = 3 ), REMOVEFILTERS ( Events ), TREATAS ( { [Sel Event] }, Events[event_id] ) ) / 100
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Events
+		lineageTag: 7ce47efc-df27-5255-977c-e2f400a738f0
+
+	measure 'Z 3m' = CALCULATE ( CALCULATE ( AVERAGE ( EventCommodities[z] ), EventCommodities[horizon_n] = 3 ), REMOVEFILTERS ( Events ), TREATAS ( { [Sel Event] }, Events[event_id] ) )
+		formatString: +0.0;-0.0
+		displayFolder: 3 Events
+		lineageTag: 675495fe-0ec2-5c40-8980-b6b0e6fe6105
+
+	measure 'Z 3m Colour' = IF ( ABS ( [Z 3m] ) >= 1.96, "#E3120B", "#7FB3D1" )
+		displayFolder: 3 Events
+		lineageTag: 15408e18-7e86-5a89-91ae-362b7777d784
+
+	measure 'Unusual Moves' = CALCULATE ( CALCULATE ( COUNTROWS ( EventPrices ), EventPrices[unusual] = TRUE () ), REMOVEFILTERS ( Events ), TREATAS ( { [Sel Event] }, Events[event_id] ) ) + CALCULATE ( CALCULATE ( COUNTROWS ( EventCommodities ), EventCommodities[unusual] = TRUE () ), REMOVEFILTERS ( Events ), TREATAS ( { [Sel Event] }, Events[event_id] ) )
+		formatString: 0
+		displayFolder: 3 Events
+		lineageTag: c4ecfbf8-8704-5e09-b759-77a6b9821abc
+
+	measure 'Event Move' = AVERAGE ( EventPrices[pct_change] ) / 100
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Events
+		lineageTag: 9ea581a8-9304-541f-9adb-35b79fe8247f
+
+	measure 'Event Move Colour' = IF ( ABS ( AVERAGE ( EventPrices[z] ) ) >= 1.96, "#E3120B", "#EEF2F5" )
+		displayFolder: 3 Events
+		lineageTag: 896c5676-1d00-58d9-a7d5-369fddd24f4a
+
+	measure 'Event Commodity 3m' = CALCULATE ( AVERAGE ( EventCommodities[pct_change] ), EventCommodities[horizon_n] = 3 ) / 100
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Events
+		lineageTag: d8b81cb9-29b1-514d-b8da-0192b250ed7d
+
+	measure 'Event Commodity Colour' = IF ( ABS ( CALCULATE ( AVERAGE ( EventCommodities[z] ), EventCommodities[horizon_n] = 3 ) ) >= 1.96, "#E3120B", "#3F6E8C" )
+		displayFolder: 3 Events
+		lineageTag: dd9932ca-9e99-562c-8c27-1458b674a676
+
+	measure 'Event Window Brent' = VAR d0 = SELECTEDVALUE ( Events[date] ) VAR d = MAX ( Dates[Date] ) RETURN IF ( d >= d0 - 60 && d <= d0 + 60, CALCULATE ( [Brent], REMOVEFILTERS ( Events ) ) )
+		formatString: $#,0.0
+		displayFolder: 3 Events
+		lineageTag: 1ccd5c59-5cce-576d-b4b9-d3ab280eed30
+
+	measure 'Event Window Transits' = VAR cp = SELECTEDVALUE ( Events[chokepoint] ) VAR d0 = SELECTEDVALUE ( Events[date] ) VAR d = MAX ( Dates[Date] ) RETURN IF ( cp <> "" && d >= d0 - 120 && d <= d0 + 120, CALCULATE ( AVERAGE ( Transits[transits_7d] ), REMOVEFILTERS ( Chokepoints ), Chokepoints[chokepoint] = cp ) )
+		formatString: #,0
+		displayFolder: 3 Events
+		lineageTag: 29a25b00-9d04-5b86-819b-e3ad5bcd2f4f
+
+	measure 'Event Window Normal' = VAR cp = SELECTEDVALUE ( Events[chokepoint] ) VAR d0 = SELECTEDVALUE ( Events[date] ) VAR d = MAX ( Dates[Date] ) RETURN IF ( cp <> "" && d >= d0 - 120 && d <= d0 + 120, CALCULATE ( AVERAGE ( Transits[normal_daily] ), REMOVEFILTERS ( Chokepoints ), Chokepoints[chokepoint] = cp ) )
+		formatString: #,0
+		displayFolder: 3 Events
+		lineageTag: 0ff6e2c9-6b8e-5f29-a94e-87321cb04bda
+
+	measure 'Event Day' = VAR d0 = SELECTEDVALUE ( Events[date] ) RETURN IF ( MAX ( Dates[Date] ) = d0, 1 )
+		formatString: 0
+		displayFolder: 3 Events
+		lineageTag: fe1f5fe0-235e-57ca-bfa1-5706183ddc81
+
+	/// Fuel imports from the eight Gulf suppliers as a share of GDP (UN Comtrade, World Bank). An upper bound on what must cross Hormuz.
+	measure 'Gulf Fuel % GDP' = AVERAGE ( CountryYear[gulf_fuel_imports_pct_gdp] ) / 100
+		formatString: 0.0%
+		displayFolder: 4 Countries
+		lineageTag: 696ba9d5-0f4e-57e8-a31e-b12f1c54acef
+
+	measure 'Exposure Latest' = VAR y = CALCULATE ( MAX ( CountryYear[year] ), NOT ISBLANK ( CountryYear[gulf_fuel_imports_pct_gdp] ) ) RETURN CALCULATE ( AVERAGE ( CountryYear[gulf_fuel_imports_pct_gdp] ), CountryYear[year] = y ) / 100
+		formatString: 0.00%
+		displayFolder: 4 Countries
+		lineageTag: 86d24c31-9664-536e-829c-4e4deb832568
+
+	measure 'Exposure Year' = CALCULATE ( MAX ( CountryYear[year] ), NOT ISBLANK ( CountryYear[gulf_fuel_imports_pct_gdp] ) )
+		formatString: 0
+		displayFolder: 4 Countries
+		lineageTag: 01ab283c-a8f4-5f2c-a26d-49b620984a58
+
+	measure 'Gulf Share Latest' = VAR y = CALCULATE ( MAX ( CountryYear[year] ), NOT ISBLANK ( CountryYear[gulf_share_of_fuel_imports_pct] ) ) RETURN CALCULATE ( AVERAGE ( CountryYear[gulf_share_of_fuel_imports_pct] ), CountryYear[year] = y ) / 100
+		formatString: 0%
+		displayFolder: 4 Countries
+		lineageTag: 9f0571dd-be68-5a1f-b194-5d814cd6ef0d
+
+	measure 'Fuel Share Latest' = VAR y = CALCULATE ( MAX ( CountryYear[year] ), NOT ISBLANK ( CountryYear[fuel_share_of_imports_pct] ) ) RETURN CALCULATE ( AVERAGE ( CountryYear[fuel_share_of_imports_pct] ), CountryYear[year] = y ) / 100
+		formatString: 0%
+		displayFolder: 4 Countries
+		lineageTag: cd7f5e8f-9829-5f1c-a4dd-fe067eb56aa0
+
+	measure 'Net Fuel Latest' = VAR y = CALCULATE ( MAX ( CountryYear[year] ), NOT ISBLANK ( CountryYear[net_fuel_trade_pct_gdp] ) ) RETURN CALCULATE ( AVERAGE ( CountryYear[net_fuel_trade_pct_gdp] ), CountryYear[year] = y ) / 100
+		formatString: +0.0%;-0.0%
+		displayFolder: 4 Countries
+		lineageTag: e09cff76-7c77-5894-9351-4c59e25dc461
+
+	/// Months of imports covered by reserves.
+	measure 'Reserves Latest' = VAR y = CALCULATE ( MAX ( CountryYear[year] ), NOT ISBLANK ( CountryYear[reserves_months] ) ) RETURN CALCULATE ( AVERAGE ( CountryYear[reserves_months] ), CountryYear[year] = y )
+		formatString: 0.0
+		displayFolder: 4 Countries
+		lineageTag: 1c4ec089-a340-5fa2-bd59-42cc3c0dde31
+
+	measure 'CA Latest' = VAR y = CALCULATE ( MAX ( CountryYear[year] ), NOT ISBLANK ( CountryYear[current_account_pct_gdp] ) ) RETURN CALCULATE ( AVERAGE ( CountryYear[current_account_pct_gdp] ), CountryYear[year] = y ) / 100
+		formatString: +0.0%;-0.0%
+		displayFolder: 4 Countries
+		lineageTag: 25f05d48-607b-5e7b-a6ed-43d67947f74d
+
+	measure 'CPI YoY' = AVERAGE ( CountryMonth[cpi_yoy_pct] ) / 100
+		formatString: 0.0%
+		displayFolder: 4 Countries
+		lineageTag: 7b7e229d-cb9a-592a-b3f0-6d93b40839c3
+
+	measure 'CPI Feb26' = CALCULATE ( AVERAGE ( CountryMonth[cpi_yoy_pct] ), CountryMonth[month] = DATE ( 2026, 2, 1 ) )
+		formatString: 0.0
+		displayFolder: 4 Countries
+		lineageTag: 2cda4514-e42d-57b5-ad5a-581f149c3d91
+
+	measure 'CPI Latest' = VAR m = CALCULATE ( MAX ( CountryMonth[month] ), NOT ISBLANK ( CountryMonth[cpi_yoy_pct] ) ) RETURN CALCULATE ( AVERAGE ( CountryMonth[cpi_yoy_pct] ), CountryMonth[month] = m )
+		formatString: 0.0
+		displayFolder: 4 Countries
+		lineageTag: ec69482e-3c60-5874-841e-e61543bcc28d
+
+	/// Change in annual inflation from February 2026 to the latest month, in percentage points.
+	measure 'CPI Change' = IF ( NOT ISBLANK ( [CPI Feb26] ), [CPI Latest] - [CPI Feb26] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4 Countries
+		lineageTag: 3bcc6a74-d575-59e3-b045-f8a52d38d8d8
+
+	/// Local currency per US dollar against February 2026; positive means the currency weakened. US: broad dollar index.
+	measure 'FX Change' = VAR m = CALCULATE ( MAX ( CountryMonth[month] ), NOT ISBLANK ( CountryMonth[fx_index_feb26] ) ) RETURN CALCULATE ( AVERAGE ( CountryMonth[fx_index_feb26] ), CountryMonth[month] = m ) / 100 - 1
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 Countries
+		lineageTag: 7c88361f-3315-5220-9204-b29e14c6ac08
+
+	measure 'Country Colour' = SWITCH ( TRUE (), SELECTEDVALUE ( Countries[iso3] ) = "PAK", "#F2A65A", [Net Fuel Latest] > 0, "#5F7385", "#7FB3D1" )
+		displayFolder: 4 Countries
+		lineageTag: 38237206-5061-5310-b928-a0b512d28ecd
+
+	measure 'CPI Change Colour' = VAR v = [CPI Change] RETURN SWITCH ( TRUE (), v >= 2, "#E3120B", v >= 1, "#F2A65A", "#EEF2F5" )
+		displayFolder: 4 Countries
+		lineageTag: 197e0c82-66c4-5192-b24d-0e5d8e72863a
+
+	measure 'PAK CPI Latest' = CALCULATE ( [CPI Latest], Countries[iso3] = "PAK" )
+		formatString: 0.0
+		displayFolder: 4 Countries
+		lineageTag: 98c60f09-fda7-5b7c-990f-78872ca8a065
+
+	measure 'PAK CPI Change' = CALCULATE ( [CPI Change], Countries[iso3] = "PAK" )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4 Countries
+		lineageTag: 4f594781-aac8-5ac6-b47e-c094197db28f
+
+	/// Oil price rise picked on the slider (20% when none).
+	measure 'Oil %' = SELECTEDVALUE ( 'Oil shock'[Oil shock], 20 ) / 100
+		formatString: 0%
+		displayFolder: 5 Pakistan
+		lineageTag: cb627d4c-6652-5e50-ab57-241109e04e05
+
+	measure 'Freight %' = SELECTEDVALUE ( 'Freight rise'[Freight rise], 0 ) / 100
+		formatString: 0%
+		displayFolder: 5 Pakistan
+		lineageTag: bfa08ee8-f959-54fa-b53c-31affcf5efbf
+
+	/// Freight and insurance as a share of import value. Default 9%: UNCTAD, Review of Maritime Transport 2015.
+	measure 'Freight Share' = SELECTEDVALUE ( 'Freight share'[Freight share], 9 ) / 100
+		formatString: 0%
+		displayFolder: 5 Pakistan
+		lineageTag: b083112b-ab0e-539d-8257-a36ee3c6ef30
+
+	/// Rupee depreciation against the dollar; changes inflation, not the dollar bill.
+	measure 'Rupee %' = SELECTEDVALUE ( 'Rupee fall'[Rupee fall], 0 ) / 100
+		formatString: 0%
+		displayFolder: 5 Pakistan
+		lineageTag: 835b8147-0436-5d0f-b85f-349ca442b26e
+
+	/// Pakistan's 2025 fuel imports, HS 27 (UN Comtrade).
+	measure 'Bill Base' = SUM ( PakBaseline[fuel_import_bill_usd] )
+		formatString: $#,0
+		displayFolder: 5 Pakistan
+		lineageTag: 4a1b4cfb-5604-5dad-b68b-5ed490a5da7a
+
+	measure 'GDP Base' = SUM ( PakBaseline[gdp_usd] )
+		formatString: $#,0
+		displayFolder: 5 Pakistan
+		lineageTag: b659e16c-444a-5cd0-98e1-620fb1e62e8c
+
+	measure Beta = CALCULATE ( AVERAGE ( PakEstimates[estimate] ), PakEstimates[parameter] = "Fuel import bill elasticity to Brent" )
+		formatString: 0.00
+		displayFolder: 5 Pakistan
+		lineageTag: cf6e42d6-1024-5326-b150-c0a4db178b68
+
+	measure 'Beta Low' = CALCULATE ( AVERAGE ( PakEstimates[low] ), PakEstimates[parameter] = "Fuel import bill elasticity to Brent" )
+		formatString: 0.00
+		displayFolder: 5 Pakistan
+		lineageTag: be6d8db7-92dd-5f0f-939d-1e01fdf63c44
+
+	measure 'Beta High' = CALCULATE ( AVERAGE ( PakEstimates[high] ), PakEstimates[parameter] = "Fuel import bill elasticity to Brent" )
+		formatString: 0.00
+		displayFolder: 5 Pakistan
+		lineageTag: 599785ea-e01a-5a60-81bb-de48650c2948
+
+	measure 'CPI Coef' = CALCULATE ( AVERAGE ( PakEstimates[estimate] ), PakEstimates[parameter] = "CPI inflation points per 1% rise in Brent in PKR (6-month lag)" )
+		formatString: 0.000
+		displayFolder: 5 Pakistan
+		lineageTag: a60b610b-ab1a-57cb-84b4-a0782a319078
+
+	measure 'CPI Coef Low' = CALCULATE ( AVERAGE ( PakEstimates[low] ), PakEstimates[parameter] = "CPI inflation points per 1% rise in Brent in PKR (6-month lag)" )
+		formatString: 0.000
+		displayFolder: 5 Pakistan
+		lineageTag: 108a6473-ae61-50f5-b456-8f89b2019a10
+
+	measure 'CPI Coef High' = CALCULATE ( AVERAGE ( PakEstimates[high] ), PakEstimates[parameter] = "CPI inflation points per 1% rise in Brent in PKR (6-month lag)" )
+		formatString: 0.000
+		displayFolder: 5 Pakistan
+		lineageTag: 89566108-ece4-51d2-b9ff-e264c0a3985e
+
+	measure 'Oil Effect' = [Bill Base] * ( POWER ( 1 + [Oil %], [Beta] ) - 1 )
+		formatString: $#,0
+		displayFolder: 5 Pakistan
+		lineageTag: 8d090d33-d347-58b7-9822-82b8f0df5ba4
+
+	measure 'Freight Effect' = [Bill Base] * [Freight Share] * [Freight %]
+		formatString: $#,0
+		displayFolder: 5 Pakistan
+		lineageTag: 7d98e8a3-2766-503d-bbd5-560ad9f81b11
+
+	measure 'Bill Increase' = [Oil Effect] + [Freight Effect]
+		formatString: $#,0
+		displayFolder: 5 Pakistan
+		lineageTag: 288610c1-da04-5d1b-8b41-26db9e14466e
+
+	measure 'Bill Increase Low' = [Bill Base] * ( POWER ( 1 + [Oil %], [Beta Low] ) - 1 ) + [Freight Effect]
+		formatString: $#,0
+		displayFolder: 5 Pakistan
+		lineageTag: 735972e1-2492-5fca-b15b-96bc3f05528f
+
+	measure 'Bill Increase High' = [Bill Base] * ( POWER ( 1 + [Oil %], [Beta High] ) - 1 ) + [Freight Effect]
+		formatString: $#,0
+		displayFolder: 5 Pakistan
+		lineageTag: 2a512540-ce47-520e-b4e7-5d982e64aaf7
+
+	measure 'Bill Increase $bn' = [Bill Increase] / 1E9
+		formatString: $#,0.0
+		displayFolder: 5 Pakistan
+		lineageTag: 1bd3fa23-4461-5ab0-8d43-cefa0fc83ffb
+
+	/// Extra fuel import bill as a share of GDP.
+	measure 'CA Hit' = DIVIDE ( [Bill Increase], [GDP Base] )
+		formatString: 0.00%
+		displayFolder: 5 Pakistan
+		lineageTag: 083219c2-96e9-528a-9108-abe0848f15ca
+
+	measure 'CA Hit Low' = DIVIDE ( [Bill Increase Low], [GDP Base] )
+		formatString: 0.00%
+		displayFolder: 5 Pakistan
+		lineageTag: 62750f8f-bdc8-5288-9dfc-58d5eec37daa
+
+	measure 'CA Hit High' = DIVIDE ( [Bill Increase High], [GDP Base] )
+		formatString: 0.00%
+		displayFolder: 5 Pakistan
+		lineageTag: 574ba29f-5790-5ebc-8a17-abfbaeed6abe
+
+	/// Extra inflation within a year, percentage points.
+	measure 'CPI Hit' = [CPI Coef] * LN ( ( 1 + [Oil %] ) * ( 1 + [Rupee %] ) ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 5 Pakistan
+		lineageTag: 95be7e79-1cdf-5cd3-b357-cb0b78d73e42
+
+	measure 'CPI Hit Low' = [CPI Coef Low] * LN ( ( 1 + [Oil %] ) * ( 1 + [Rupee %] ) ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 5 Pakistan
+		lineageTag: ee6793c5-9f56-5c57-bc58-c153f35ff833
+
+	measure 'CPI Hit High' = [CPI Coef High] * LN ( ( 1 + [Oil %] ) * ( 1 + [Rupee %] ) ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 5 Pakistan
+		lineageTag: c3b795bd-9a50-5205-a104-8ff0ac1758f6
+
+	measure 'Waterfall $bn' = SWITCH ( SELECTEDVALUE ( Steps[Order] ), 1, [Bill Base], 2, [Oil Effect], 3, [Freight Effect] ) / 1E9
+		formatString: $#,0.0
+		displayFolder: 5 Pakistan
+		lineageTag: dbebf65d-f7d3-5ffd-88c4-a45ca26b83ed
+
+	measure 'Range Base Bill' = [Bill Increase Low] / 1E9
+		formatString: $#,0.0
+		displayFolder: 5 Pakistan
+		lineageTag: 9f5a90d9-3394-58ed-9eec-9c5a291e8898
+
+	measure 'Range Band Bill' = ( [Bill Increase High] - [Bill Increase Low] ) / 1E9
+		formatString: $#,0.0
+		displayFolder: 5 Pakistan
+		lineageTag: 2093efea-1cc4-553d-a4c3-071f6a9bc0a6
+
+	measure 'Range Base CA' = [CA Hit Low] * 100
+		formatString: 0.00
+		displayFolder: 5 Pakistan
+		lineageTag: 0854b931-14b4-543a-b204-a4b4d717699e
+
+	measure 'Range Band CA' = ( [CA Hit High] - [CA Hit Low] ) * 100
+		formatString: 0.00
+		displayFolder: 5 Pakistan
+		lineageTag: 56cb32b6-46c9-5564-b33b-5b241520193d
+
+	measure 'Range Base CPI' = [CPI Hit Low]
+		formatString: 0.0
+		displayFolder: 5 Pakistan
+		lineageTag: 0685f506-fdce-5d72-a2d0-4579661086c0
+
+	measure 'Range Band CPI' = [CPI Hit High] - [CPI Hit Low]
+		formatString: 0.0
+		displayFolder: 5 Pakistan
+		lineageTag: f141a817-a040-56ef-b60e-05718bfe8c15
+
+	measure 'Fuel Bill $m' = SUM ( PakMonthly[fuel_imports_usd] ) / 1E6
+		formatString: $#,0
+		displayFolder: 5 Pakistan
+		lineageTag: d690fdfd-11c9-5751-8467-4c74e1b8b5c7
+
+	measure 'Brent Monthly' = AVERAGE ( PakMonthly[brent_usd] )
+		formatString: $#,0
+		displayFolder: 5 Pakistan
+		lineageTag: aa6ed5f0-48a3-551e-bcd7-74bf039cbe62
+
+	measure 'PAK Inflation' = AVERAGE ( PakMonthly[inflation_pct] ) / 100
+		formatString: 0.0%
+		displayFolder: 5 Pakistan
+		lineageTag: 1f1d3a46-febd-54cf-a218-e166240565d5
+
+	/// Change in Pakistan's annual inflation since February 2026.
+	measure 'Actual Change' = AVERAGE ( PakBacktest[actual_change_pts] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 5 Pakistan
+		lineageTag: df4ce74a-578c-570b-be46-2561246ab8c8
+
+	/// Part of that change the oil channel accounts for (model fitted before March 2026).
+	measure 'Oil Attributable' = AVERAGE ( PakBacktest[oil_attributable_pts] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 5 Pakistan
+		lineageTag: 4f7f1166-36e8-51c3-bb9f-2f85318e779a
+
+	measure 'Oil Attributable Low' = AVERAGE ( PakBacktest[oil_attributable_low_pts] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 5 Pakistan
+		lineageTag: 7dbb651a-1dfc-5e8c-97e6-da1c67303517
+
+	measure 'Oil Attributable High' = AVERAGE ( PakBacktest[oil_attributable_high_pts] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 5 Pakistan
+		lineageTag: 0e74a64a-0f48-57b4-bdb7-15078553a183
+
+	measure 'Event Year' = VAR d = MAX ( Events[date] ) RETURN YEAR ( d ) + DIVIDE ( DATEDIFF ( DATE ( YEAR ( d ), 1, 1 ), d, DAY ), 366 )
+		formatString: 0
+		displayFolder: 3 Events
+		lineageTag: fed61f50-f4ca-5e75-bcc1-f390ed71dd5c
+
+	measure 'K Brent' = "$" & FORMAT ( [Brent Latest], "0.0" )
+		displayFolder: 9 Text
+		lineageTag: c7599b6a-8494-5ee0-9daa-e8b62d6d3705
+
+	measure 'K Brent Detail' = FORMAT ( [Brent vs Pre-war], "+0%;-0%" ) & " since 27 Feb, peak $" & FORMAT ( [Brent Peak 2026], "0" )
+		displayFolder: 9 Text
+		lineageTag: 101fc705-252a-5522-afdc-43b4c36d5166
+
+	measure 'K Brent Colour' = IF ( [Brent vs Pre-war] > 0, "#E3120B", "#7FB3D1" )
+		displayFolder: 9 Text
+		lineageTag: b5222acd-c2fd-5d0e-8a7f-7a268e9b996b
+
+	measure 'K Hormuz' = FORMAT ( [Hormuz Now], "+0%;-0%" )
+		displayFolder: 9 Text
+		lineageTag: ed9660e5-db9f-5597-b36b-e7d74f7caa6e
+
+	measure 'K Hormuz Detail' = FORMAT ( [Hormuz 7d], "0" ) & " ships a day vs " & FORMAT ( CALCULATE ( [Normal Daily], Chokepoints[chokepoint] = "Strait of Hormuz" ), "0" ) & " normal"
+		displayFolder: 9 Text
+		lineageTag: 8a3114d8-7919-578f-87f0-f3ed6a92604e
+
+	measure 'K Bab' = FORMAT ( [Bab Now], "+0%;-0%" )
+		displayFolder: 9 Text
+		lineageTag: 9859da00-b91d-53ad-af98-13614c7fd80f
+
+	measure 'K Bab Detail' = "Bab el-Mandeb vs 2023 normal"
+		displayFolder: 9 Text
+		lineageTag: 944fa0ca-7e27-5c5f-a726-68dab048563e
+
+	measure 'K Cape' = FORMAT ( [Cape Now], "+0%;-0%" )
+		displayFolder: 9 Text
+		lineageTag: 3de9cd07-f813-5e50-a738-ced37f6f5010
+
+	measure 'K Cape Detail' = "Ships rerouted round Africa"
+		displayFolder: 9 Text
+		lineageTag: 1ccb5499-3c3a-58da-8795-d5332c359dea
+
+	measure 'K PAK CPI' = FORMAT ( [PAK CPI Latest], "0.0" ) & "%"
+		displayFolder: 9 Text
+		lineageTag: 37b561b6-ca32-56e5-bb24-1afdbd8e4fd0
+
+	measure 'K PAK CPI Detail' = FORMAT ( [PAK CPI Change], "+0.0;-0.0" ) & " pts since Feb"
+		displayFolder: 9 Text
+		lineageTag: d14df006-e01c-5995-9958-de94d4159fb9
+
+	measure 'K Events' = FORMAT ( CALCULATE ( [Events Logged], REMOVEFILTERS ( Events ) ), "0" )
+		displayFolder: 9 Text
+		lineageTag: db916c3c-f192-539f-b1b2-499eb2200b7f
+
+	measure 'K Events Detail' = CALCULATE ( [Events Unusual], REMOVEFILTERS ( Events ) ) & " unusual Brent moves"
+		displayFolder: 9 Text
+		lineageTag: fc8f881e-9978-5dd9-8fe2-c302595b9f71
+
+	measure 'K Shock Colour' = "#E3120B"
+		displayFolder: 9 Text
+		lineageTag: 6c8632d8-baba-5eff-8527-a34fe4863deb
+
+	measure 'K Calm Colour' = "#7FB3D1"
+		displayFolder: 9 Text
+		lineageTag: fa17def6-f9c3-590f-a4ee-b98e2a8ae36e
+
+	measure 'As Of' = "Ships to " & FORMAT ( [Last Transit Date], "d mmm yyyy" ) & "   ·   Prices to " & FORMAT ( [Last Price Date], "d mmm yyyy" )
+		displayFolder: 9 Text
+		lineageTag: 20180c02-a427-5f06-862a-0d4e39091519
+
+	measure 'S Bill' = "$" & FORMAT ( [Bill Increase] / 1E9, "0.0" ) & "bn"
+		displayFolder: 9 Text
+		lineageTag: 465ad136-9419-55ba-9ca2-ceede31e0732
+
+	measure 'S Bill Detail' = "Range $" & FORMAT ( [Bill Increase Low] / 1E9, "0.0" ) & "–" & FORMAT ( [Bill Increase High] / 1E9, "0.0" ) & "bn on a $" & FORMAT ( [Bill Base] / 1E9, "0.0" ) & "bn bill"
+		displayFolder: 9 Text
+		lineageTag: 5067790a-747d-57de-9cf7-a5703684fa27
+
+	measure 'S CA' = FORMAT ( [CA Hit], "0.00%" )
+		displayFolder: 9 Text
+		lineageTag: bf08841f-bcf4-5520-8419-7e410a974534
+
+	measure 'S CA Detail' = "Range " & FORMAT ( [CA Hit Low], "0.00%" ) & "–" & FORMAT ( [CA Hit High], "0.00%" ) & " of GDP"
+		displayFolder: 9 Text
+		lineageTag: 3625c003-1058-5ef8-b7a1-5b15dc0a6ffd
+
+	measure 'S CPI' = FORMAT ( [CPI Hit], "+0.0;-0.0" ) & " pts"
+		displayFolder: 9 Text
+		lineageTag: 5694953a-6def-59ba-b5a8-057c6bf4c01b
+
+	measure 'S CPI Detail' = "Range " & FORMAT ( [CPI Hit Low], "+0.0;-0.0" ) & " to " & FORMAT ( [CPI Hit High], "+0.0;-0.0" ) & " pts within a year"
+		displayFolder: 9 Text
+		lineageTag: 72160da3-0688-5884-b4b3-20811698280e
+
+	measure 'S Overview Title' = "Pakistan if oil rises " & FORMAT ( [Oil %], "0%" )
+		displayFolder: 9 Text
+		lineageTag: 625263b3-79c6-5b37-9d9e-b2fd06815dfa
+
+	measure 'T Moves' = "Markets after: " & [Sel Event Label]
+		displayFolder: 9 Titles
+		lineageTag: 3f72a442-c366-54e1-a02e-5242d95819b8
+
+	measure 'T Commodities' = "Commodities after: " & [Sel Event Label]
+		displayFolder: 9 Titles
+		lineageTag: 6ef59399-e7ee-58b6-96d8-cfd81a4145d6
+
+	measure 'T Scenario' = "Scenario: oil +" & FORMAT ( [Oil %], "0%" ) & ", freight +" & FORMAT ( [Freight %], "0%" ) & ", rupee −" & FORMAT ( [Rupee %], "0%" ) & " · not a forecast"
+		displayFolder: 9 Titles
+		lineageTag: a91298c0-75b9-57f4-a1d1-f25d3fa87bf4
+
+	measure 'T Waterfall' = "Fuel bill under the scenario, $bn"
+		displayFolder: 9 Titles
+		lineageTag: 2b570478-bfad-5f3c-9468-8e9bba024f53
+
+	measure 'EF Title' = SELECTEDVALUE ( Events[event] )
+		displayFolder: 9 Event file
+		lineageTag: c54ef644-4de4-5dce-b7b6-fd3250bb962a
+
+	measure 'EF Meta' = FORMAT ( SELECTEDVALUE ( Events[date] ), "dddd d mmmm yyyy" ) & "  ·  " & SELECTEDVALUE ( Events[category] ) & "  ·  " & SELECTEDVALUE ( Events[region] )
+		displayFolder: 9 Event file
+		lineageTag: b8481775-4d93-53cd-9b6d-904bf2322166
+
+	measure 'EF Channel' = "Channel: " & SELECTEDVALUE ( Events[channel] ) & IF ( SELECTEDVALUE ( Events[chokepoint] ) <> "", "  ·  Chokepoint: " & SELECTEDVALUE ( Events[chokepoint] ), "" )
+		displayFolder: 9 Event file
+		lineageTag: 7c0db845-395d-5257-b4fd-18c242462169
+
+	measure 'EF Brent' = FORMAT ( [Brent 5d], "+0.0%;-0.0%" )
+		displayFolder: 9 Event file
+		lineageTag: 3c66affe-8640-52ba-94e0-09a5f57a7e42
+
+	measure 'EF Brent Detail' = "Brent, 5 days · " & FORMAT ( [Brent z 5d], "+0.0;-0.0" ) & "× normal" & IF ( ABS ( [Brent z 5d] ) >= 1.96, " · unusual", "" )
+		displayFolder: 9 Event file
+		lineageTag: 4ab3c1e7-63b9-5cfd-a4e8-25671bc4aa95
+
+	measure 'EF Brent Colour' = [Event Dot Colour]
+		displayFolder: 9 Event file
+		lineageTag: 08919296-7638-59fb-836a-9d28781973dd
+
+	measure 'EF Overlap' = IF ( SELECTEDVALUE ( Events[overlaps_previous] ), "Within four weeks of the previous event: the windows overlap.", "No other logged event in the previous four weeks." )
+		displayFolder: 9 Event file
+		lineageTag: fe481e94-7048-5933-aebd-68123d035143
+
+	measure 'EF Source' = "Source: " & SELECTEDVALUE ( Events[source_name] )
+		displayFolder: 9 Event file
+		lineageTag: beb07ceb-9453-5d4b-a615-5b4f6152505f
+
+	measure 'EF CP Title' = IF ( SELECTEDVALUE ( Events[chokepoint] ) <> "", SELECTEDVALUE ( Events[chokepoint] ) & ": ships a day, 120 days either side", "No chokepoint linked to this event" )
+		displayFolder: 9 Event file
+		lineageTag: e966ee07-585d-5aec-95ff-60c17b800c61
+
+	/// Shows pending until five trading days have passed.
+	measure 'Brent 5d Text' = IF ( ISBLANK ( [Brent 5d] ), "pending", FORMAT ( [Brent 5d], "+0.0%;-0.0%" ) )
+		displayFolder: 3 Events
+		lineageTag: 623f554f-ddbd-53be-afe6-5a839c5f48dc
+
+	measure 'Brent z Text' = IF ( ISBLANK ( [Brent z 5d] ), "–", FORMAT ( [Brent z 5d], "+0.0;-0.0" ) )
+		displayFolder: 3 Events
+		lineageTag: 48f0a067-e18b-5936-8602-1a7d7efaf810
+
+	/// Average ships a day in the month, all types.
+	measure 'Ships Monthly' = SUM ( ShipTypes[avg_daily_transits] )
+		formatString: #,0
+		displayFolder: 2 Chokepoints
+		lineageTag: 708655a0-4b87-52bd-8efc-5730451362d4
+
+	measure 'Normal Monthly' = AVERAGE ( ShipTypes[normal_daily] )
+		formatString: #,0
+		displayFolder: 2 Chokepoints
+		lineageTag: 6304d66a-bdf9-53a6-8d4b-f847a6060de1
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: dfd7f41c-5be6-5168-8593-4ad54e2df902
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Placeholder"}, {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

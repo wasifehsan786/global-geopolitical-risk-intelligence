@@ -1,0 +1,20 @@
+table Steps
+	lineageTag: 7f978015-e25e-59a8-adfb-e16337d3e0e6
+
+	column Step
+		lineageTag: 0dee746f-90bd-5fbe-b850-fa3ce05b7183
+		summarizeBy: none
+		sourceColumn: [Step]
+		sortByColumn: Order
+
+	column Order
+		isHidden
+		formatString: 0
+		lineageTag: 038b383d-1b2e-5ac7-8b76-ff41cedd07c5
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition Steps = calculated
+		mode: import
+		source = DATATABLE ( "Step", STRING, "Order", INTEGER, { { "2025 fuel bill", 1 }, { "Oil price", 2 }, { "Freight", 3 } } )
+

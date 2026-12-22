@@ -1,0 +1,5 @@
+expression MartsUrl = "https://raw.githubusercontent.com/wasifehsan786/global-geopolitical-risk-intelligence/main/data/marts/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: d3e22512-5773-586b-b071-7cb49ab19a7b
+
+	annotation PBI_ResultType = Text
+

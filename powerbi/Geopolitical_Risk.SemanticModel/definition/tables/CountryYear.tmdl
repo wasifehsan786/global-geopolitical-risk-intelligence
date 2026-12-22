@@ -1,0 +1,106 @@
+table CountryYear
+	lineageTag: 84fdfccd-c548-504a-b2d0-f91f587e1340
+
+	column iso3
+		dataType: string
+		isHidden
+		lineageTag: 4c9d85ac-ce33-5f9c-a51f-1a46c0e4e03d
+		summarizeBy: none
+		sourceColumn: iso3
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1cebc4-a838-5c4b-8abb-b493cda96656
+		summarizeBy: none
+		sourceColumn: year
+
+	column gulf_fuel_imports_pct_gdp
+		dataType: double
+		formatString: 0.00
+		lineageTag: ffd95bb2-bbc3-5abb-aa18-711e3a20a6f4
+		summarizeBy: none
+		sourceColumn: gulf_fuel_imports_pct_gdp
+
+	column net_fuel_trade_pct_gdp
+		dataType: double
+		formatString: 0.0
+		lineageTag: 0f48cfff-4460-5080-ae2b-6cfac8f3fb75
+		summarizeBy: none
+		sourceColumn: net_fuel_trade_pct_gdp
+
+	column food_fert_imports_pct_gdp
+		dataType: double
+		formatString: 0.00
+		lineageTag: dde4aa76-1c8a-5031-b194-bc06e63de5c0
+		summarizeBy: none
+		sourceColumn: food_fert_imports_pct_gdp
+
+	column gulf_share_of_fuel_imports_pct
+		dataType: double
+		formatString: 0
+		lineageTag: bda91c84-6937-5a03-9a06-84efd4ed7508
+		summarizeBy: none
+		sourceColumn: gulf_share_of_fuel_imports_pct
+
+	column fuel_share_of_imports_pct
+		dataType: double
+		formatString: 0
+		lineageTag: 853bf69b-2332-5c2a-b34d-a2c4f6130c9c
+		summarizeBy: none
+		sourceColumn: fuel_share_of_imports_pct
+
+	column reserves_months
+		dataType: double
+		formatString: 0.0
+		lineageTag: aacfd72c-a6ae-5b1b-8ab3-7c3fc3a8e4dc
+		summarizeBy: none
+		sourceColumn: reserves_months
+
+	column current_account_pct_gdp
+		dataType: double
+		formatString: 0.0
+		lineageTag: 24f964b5-ab60-591f-bfe4-f36a574805bf
+		summarizeBy: none
+		sourceColumn: current_account_pct_gdp
+
+	column exposure_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 89c77cc6-adbb-56fe-a789-5817644b02b3
+		summarizeBy: none
+		sourceColumn: exposure_rank
+
+	column fuel_imports_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: c43e3ca6-7d24-5841-9203-6c99d27e061d
+		summarizeBy: sum
+		sourceColumn: fuel_imports_usd
+
+	column gulf_fuel_imports_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: d46aaf97-f0d6-5caf-9140-5e03404d65c8
+		summarizeBy: sum
+		sourceColumn: gulf_fuel_imports_usd
+
+	column gdp_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: de44499a-3d53-51f8-a8d4-947124893641
+		summarizeBy: sum
+		sourceColumn: gdp_usd
+
+	partition CountryYear = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_country_year.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"iso3", "year", "gulf_fuel_imports_pct_gdp", "net_fuel_trade_pct_gdp", "food_fert_imports_pct_gdp", "gulf_share_of_fuel_imports_pct", "fuel_share_of_imports_pct", "reserves_months", "current_account_pct_gdp", "exposure_rank", "fuel_imports_usd", "gulf_fuel_imports_usd", "gdp_usd"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"iso3", type text}, {"year", Int64.Type}, {"gulf_fuel_imports_pct_gdp", type number}, {"net_fuel_trade_pct_gdp", type number}, {"food_fert_imports_pct_gdp", type number}, {"gulf_share_of_fuel_imports_pct", type number}, {"fuel_share_of_imports_pct", type number}, {"reserves_months", type number}, {"current_account_pct_gdp", type number}, {"exposure_rank", Int64.Type}, {"fuel_imports_usd", type number}, {"gulf_fuel_imports_usd", type number}, {"gdp_usd", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

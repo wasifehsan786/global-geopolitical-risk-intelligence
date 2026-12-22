@@ -1,0 +1,61 @@
+table ShipTypes
+	lineageTag: ee3390b2-e55e-5b19-bc34-5ba5bbb3987f
+
+	column chokepoint_id
+		dataType: string
+		isHidden
+		lineageTag: 557d91d0-4aff-56c7-a0e5-0c6e9d1987f0
+		summarizeBy: none
+		sourceColumn: chokepoint_id
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: fb8a551d-c024-5d81-a953-70d40c7f9ff9
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: ba9790f6-c97b-48e2-a824-99339a324588
+			defaultHierarchy: LocalDateTable_daf88aaf-4459-408c-a7af-5d186fc2b5d6.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vessel_type
+		dataType: string
+		lineageTag: 94278e03-eacd-5bae-a3e2-0a9bf328e785
+		summarizeBy: none
+		sourceColumn: vessel_type
+
+	column avg_daily_transits
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 03bd01cb-217c-5f90-b85a-cc6a3b7d3630
+		summarizeBy: sum
+		sourceColumn: avg_daily_transits
+
+		annotation SummarizationSetBy = Automatic
+
+	column normal_daily
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 6aca88e6-86b0-5c7b-b7e5-d1afd0977a0d
+		summarizeBy: sum
+		sourceColumn: normal_daily
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ShipTypes = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_chokepoint_monthly.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"chokepoint_id", "month", "vessel_type", "avg_daily_transits", "normal_daily"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"chokepoint_id", type text}, {"month", type date}, {"vessel_type", type text}, {"avg_daily_transits", type number}, {"normal_daily", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

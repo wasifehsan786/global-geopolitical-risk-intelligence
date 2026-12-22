@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "chokepoints",
+  "displayName": "Chokepoints",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "0ece7bb3f64b54aa9f51",
+      "target": "9132c26887b0574f9449",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0ece7bb3f64b54aa9f51",
+      "target": "7b5dda66cada5d41a25e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0ece7bb3f64b54aa9f51",
+      "target": "466fdd0e513852a18a02",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0ece7bb3f64b54aa9f51",
+      "target": "03f03dd531ab5ab4b797",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+table Prices
+	lineageTag: a71bf850-3046-5539-9c0c-584e1376cdec
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 1cc3bfa7-c637-5655-b68d-457c79219be9
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column series_id
+		dataType: string
+		isHidden
+		lineageTag: 7fc636d5-6cfb-56d5-a557-648e8f025c03
+		summarizeBy: none
+		sourceColumn: series_id
+
+	column series
+		dataType: string
+		lineageTag: d2fe5436-3de3-5e44-9b22-37a4c687c73f
+		summarizeBy: none
+		sourceColumn: series
+
+	column unit
+		dataType: string
+		lineageTag: d36bbb7e-a344-5502-a420-0c748ed09e29
+		summarizeBy: none
+		sourceColumn: unit
+
+	column value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bf300fc7-eff2-560b-9153-cbdbad7771c4
+		summarizeBy: none
+		sourceColumn: value
+
+	partition Prices = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_prices_daily.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"date", "series_id", "series", "unit", "value"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"date", type date}, {"series_id", type text}, {"series", type text}, {"unit", type text}, {"value", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

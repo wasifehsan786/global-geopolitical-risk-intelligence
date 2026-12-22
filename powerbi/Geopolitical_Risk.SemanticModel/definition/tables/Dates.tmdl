@@ -1,0 +1,37 @@
+table Dates
+	lineageTag: 6387ab01-1efb-57d4-8e0e-ed25c8726de8
+
+	column Date
+		formatString: dd mmm yyyy
+		lineageTag: 2aefff4d-9332-5c81-8689-99414d26588d
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 6cb2f17e-d1f8-40cf-8f62-b858e6fd8a0a
+			defaultHierarchy: LocalDateTable_7b26bd58-da45-4a57-b553-65d4aa60884f.'Date Hierarchy'
+
+	column Month
+		formatString: mmm yyyy
+		lineageTag: b6c4688d-da0f-5600-8c8b-78063b57d59c
+		summarizeBy: none
+		sourceColumn: [Month]
+
+		variation Variation
+			isDefault
+			relationship: 30497e43-0a45-4fc9-b00e-3650374b72b8
+			defaultHierarchy: LocalDateTable_a06da764-49d6-419b-a857-2c6152e9646d.'Date Hierarchy'
+
+	column Year
+		formatString: 0
+		lineageTag: 7a761bc5-bc36-5783-9ade-ce063ac7f489
+		summarizeBy: sum
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dates = calculated
+		mode: import
+		source = ADDCOLUMNS ( CALENDAR ( DATE ( 2019, 1, 1 ), DATE ( 2026, 12, 31 ) ), "Month", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ), "Year", YEAR ( [Date] ) )
+

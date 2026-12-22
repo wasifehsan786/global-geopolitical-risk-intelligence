@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Geopolitical_Risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d9eacd2c-8abf-571b-9509-16a2ddf003b5"
+  }
+}

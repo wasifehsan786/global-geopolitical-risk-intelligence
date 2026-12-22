@@ -1,0 +1,13 @@
+table 'Freight rise'
+	lineageTag: 903e5214-8446-523f-a1ac-549574437886
+
+	column 'Freight rise'
+		formatString: 0
+		lineageTag: b93b4520-6514-5d0f-8b59-ce1fb57a9e1a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Freight rise' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 300, 25 )
+

@@ -1,0 +1,43 @@
+table PakBaseline
+	lineageTag: 6e777f49-9f9f-5432-8558-1d8e4f3c76d8
+
+	column base_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 88205c25-e674-5c6b-8058-a2f7dfab0665
+		summarizeBy: none
+		sourceColumn: base_year
+
+	column fuel_import_bill_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: b92d5f96-0ba7-5eb7-85d5-808f4d222239
+		summarizeBy: sum
+		sourceColumn: fuel_import_bill_usd
+
+	column gdp_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: fd2cecd7-f0e9-57c9-95fd-2b8c53bb0f66
+		summarizeBy: sum
+		sourceColumn: gdp_usd
+
+	column freight_share_default_pct
+		dataType: double
+		formatString: 0
+		lineageTag: af0613bf-f6c2-5324-b885-e1d07b8f253e
+		summarizeBy: none
+		sourceColumn: freight_share_default_pct
+
+	partition PakBaseline = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "pak_baseline.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"base_year", "fuel_import_bill_usd", "gdp_usd", "freight_share_default_pct"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"base_year", Int64.Type}, {"fuel_import_bill_usd", type number}, {"gdp_usd", type number}, {"freight_share_default_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

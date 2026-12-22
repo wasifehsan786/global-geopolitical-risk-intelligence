@@ -1,0 +1,111 @@
+table Events
+	lineageTag: 43dd7574-64e7-5ac2-949a-c551ae7d3488
+
+	column event_id
+		dataType: string
+		lineageTag: 05ca8aee-f073-589e-99b0-acd8bb8f58a6
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: f2ef47c3-106c-54f9-8fda-f7e71d4a9727
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 1edb1539-d921-40e4-ac49-12075bd6e326
+			defaultHierarchy: LocalDateTable_7e15450a-bb52-4db4-8729-305179a80cd3.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column event
+		dataType: string
+		lineageTag: 71fa848d-216c-54bb-bee6-d80b0605ad5b
+		summarizeBy: none
+		sourceColumn: event
+
+	column category
+		dataType: string
+		lineageTag: 29634c07-76a8-590a-b5fc-269c6cefb28c
+		summarizeBy: none
+		sourceColumn: category
+
+	column region
+		dataType: string
+		lineageTag: f96c42ac-beb7-58bb-a0b3-92397ad21cf0
+		summarizeBy: none
+		sourceColumn: region
+
+	column channel
+		dataType: string
+		lineageTag: eb4be2f3-76bb-5214-8715-4c1d58611a08
+		summarizeBy: none
+		sourceColumn: channel
+
+	column chokepoint
+		dataType: string
+		lineageTag: 029744f9-21bc-5797-9370-b4f48cff1651
+		summarizeBy: none
+		sourceColumn: chokepoint
+
+	column source_name
+		dataType: string
+		lineageTag: 528f5f73-8208-599e-b8a9-31642fcfb811
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column source_url
+		dataType: string
+		lineageTag: a1466f74-0e3d-595c-bc88-8acd6b1d384e
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: source_url
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a901779-5489-55d6-a655-ea4f6d211ad0
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column overlaps_previous
+		dataType: boolean
+		lineageTag: ea44bc0d-d722-5f7c-aedc-b6ae2688ee1c
+		summarizeBy: none
+		sourceColumn: overlaps_previous
+
+	column event_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: adfbf3b0-8306-5167-a0ee-e02d4d20d617
+		summarizeBy: sum
+		sourceColumn: event_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dated event'
+		dataType: string
+		lineageTag: 74955174-9360-5775-a7c3-f15516e7254d
+		summarizeBy: none
+		sourceColumn: Dated event
+		sortByColumn: event_order
+
+	partition Events = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "dim_events.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"event_id", "date", "event", "category", "region", "channel", "chokepoint", "source_name", "source_url", "year", "overlaps_previous", "event_order"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"event_id", type text}, {"date", type date}, {"event", type text}, {"category", type text}, {"region", type text}, {"channel", type text}, {"chokepoint", type text}, {"source_name", type text}, {"source_url", type text}, {"year", Int64.Type}, {"overlaps_previous", type logical}, {"event_order", Int64.Type}}),
+				    Add0 = Table.AddColumn(Typed, "Dated event", each Date.ToText([date], "dd MMM yyyy") & "  " & [event], type text)
+				in
+				    Add0
+
+	annotation PBI_ResultType = Table
+

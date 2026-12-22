@@ -1,0 +1,20 @@
+table Periods
+	lineageTag: fb333738-b294-5ec5-b62f-791835f2a964
+
+	column Period
+		lineageTag: 6140bf87-f1f9-5f36-87b4-c8342ad33359
+		summarizeBy: none
+		sourceColumn: [Period]
+		sortByColumn: Order
+
+	column Order
+		isHidden
+		formatString: 0
+		lineageTag: 250646c6-9fc3-5b0d-82d3-a782115aba08
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition Periods = calculated
+		mode: import
+		source = DATATABLE ( "Period", STRING, "Order", INTEGER, { { "Jan–Oct 2023", 1 }, { "2024", 2 }, { "2025", 3 }, { "2026", 4 } } )
+

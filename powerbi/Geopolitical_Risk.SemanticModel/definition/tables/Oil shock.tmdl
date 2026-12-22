@@ -1,0 +1,13 @@
+table 'Oil shock'
+	lineageTag: dc5917da-2ed1-5ad5-a896-c86e11078f0b
+
+	column 'Oil shock'
+		formatString: 0
+		lineageTag: 07f579f2-fc05-5fb1-aa05-672b72216246
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Oil shock' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 60, 5 )
+

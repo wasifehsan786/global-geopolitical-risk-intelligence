@@ -1,0 +1,69 @@
+table Diversion
+	lineageTag: 61234609-3b6d-5ab3-a1da-43ed00261c4e
+
+	column route
+		dataType: string
+		lineageTag: 47158b4e-b6cc-5b3b-92b6-30a89f8b6890
+		summarizeBy: none
+		sourceColumn: route
+
+	column chokepoint
+		dataType: string
+		isHidden
+		lineageTag: 608e1d57-c9d6-5b01-93fe-f762ec43355d
+		summarizeBy: none
+		sourceColumn: chokepoint
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 0c58b4cf-a131-5981-8b20-724a17e3d839
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 0b213f43-5dc7-42cb-821d-ceb22ec87726
+			defaultHierarchy: LocalDateTable_330b334b-1ab2-4473-9c8c-97910098cfa3.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column avg_daily
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c6d890aa-5609-5cd9-b56a-c3304fcb2080
+		summarizeBy: sum
+		sourceColumn: avg_daily
+
+		annotation SummarizationSetBy = Automatic
+
+	column normal
+		dataType: double
+		formatString: #,0.0
+		lineageTag: a8a5d8d4-ff84-50ec-8e21-ec3b082bbec2
+		summarizeBy: sum
+		sourceColumn: normal
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_vs_normal
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7cd76504-47ff-5493-8acb-d29b4f4fb5c0
+		summarizeBy: sum
+		sourceColumn: pct_vs_normal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Diversion = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_route_diversion.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"route", "chokepoint", "month", "avg_daily", "normal", "pct_vs_normal"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"route", type text}, {"chokepoint", type text}, {"month", type date}, {"avg_daily", type number}, {"normal", type number}, {"pct_vs_normal", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

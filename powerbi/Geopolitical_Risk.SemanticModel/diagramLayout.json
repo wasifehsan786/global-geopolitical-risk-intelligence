@@ -1,0 +1,360 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 3410.4997970201489,
+            "y": 40.80808054984584
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "3929c250-d7d5-558f-800e-6405411cf4a9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3694.4997970201489,
+            "y": 40.80808054984584
+          },
+          "nodeIndex": "AISGap",
+          "nodeLineageTag": "b882db96-aa7f-5ec7-b4c6-505cb8820066",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.22028027533952,
+            "y": -33.641594514639394
+          },
+          "nodeIndex": "Chokepoints",
+          "nodeLineageTag": "393950ec-55f2-5728-9e18-c580db3b03ef",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3978.4997970201489,
+            "y": 90.80808054984584
+          },
+          "nodeIndex": "Commodities",
+          "nodeLineageTag": "06dd3b96-01cc-5036-b047-35d964108194",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2892.3229087854188,
+            "y": 60.613029644957408
+          },
+          "nodeIndex": "Countries",
+          "nodeLineageTag": "354c3d1b-dd3e-5d6a-90e7-0fb2a3f90c76",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2608.1381576047893,
+            "y": -18.321861177701322
+          },
+          "nodeIndex": "CountryMonth",
+          "nodeLineageTag": "99503922-8a34-5680-a971-281803713dcf",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3176.4997970201493,
+            "y": -0.0619777226070255
+          },
+          "nodeIndex": "CountryYear",
+          "nodeLineageTag": "84fdfccd-c548-504a-b2d0-f91f587e1340",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.77475186885181,
+            "y": 68.604128253372323
+          },
+          "nodeIndex": "Dates",
+          "nodeLineageTag": "6387ab01-1efb-57d4-8e0e-ed25c8726de8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4262.4997970201493,
+            "y": 78.80808054984584
+          },
+          "nodeIndex": "Diversion",
+          "nodeLineageTag": "61234609-3b6d-5ab3-a1da-43ed00261c4e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2324.1381576047893,
+            "y": 25.517256962021165
+          },
+          "nodeIndex": "EventCommodities",
+          "nodeLineageTag": "50a0b438-dc9d-51ff-b124-115c82a4c37e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1755.6375628023891,
+            "y": 31.616161099691737
+          },
+          "nodeIndex": "EventPrices",
+          "nodeLineageTag": "630c981b-73fc-5ce8-bbf9-81064cd10c8a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2039.9130587355462,
+            "y": 27.212236097076698
+          },
+          "nodeIndex": "Events",
+          "nodeLineageTag": "43dd7574-64e7-5ac2-949a-c551ae7d3488",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4546.4997970201493,
+            "y": 90.80808054984584
+          },
+          "nodeIndex": "Freight rise",
+          "nodeLineageTag": "903e5214-8446-523f-a1ac-549574437886",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4830.4997970201493,
+            "y": 90.80808054984584
+          },
+          "nodeIndex": "Freight share",
+          "nodeLineageTag": "8a930f21-8aae-5487-8b0d-f852a9e270b8",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5114.4997970201493,
+            "y": 90.80808054984584
+          },
+          "nodeIndex": "Oil shock",
+          "nodeLineageTag": "dc5917da-2ed1-5ad5-a896-c86e11078f0b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5398.4997970201493,
+            "y": 66.80808054984584
+          },
+          "nodeIndex": "PakBacktest",
+          "nodeLineageTag": "94caa4ac-f0fe-5dff-b86d-7f83781c6140",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5682.4997970201493,
+            "y": 102.80808054984584
+          },
+          "nodeIndex": "PakBaseline",
+          "nodeLineageTag": "6e777f49-9f9f-5432-8558-1d8e4f3c76d8",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5966.4997970201493,
+            "y": 54.80808054984584
+          },
+          "nodeIndex": "PakEstimates",
+          "nodeLineageTag": "aa183448-fa18-55b6-8570-48187b9d750a",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6250.4997970201493,
+            "y": 66.80808054984584
+          },
+          "nodeIndex": "PakMonthly",
+          "nodeLineageTag": "9d1ce4d5-d63f-57b5-8dde-f41b909f05fd",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6534.4997970201493,
+            "y": 126.80808054984584
+          },
+          "nodeIndex": "Periods",
+          "nodeLineageTag": "fb333738-b294-5ec5-b62f-791835f2a964",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1187.0679335666164,
+            "y": 53.881299798261068
+          },
+          "nodeIndex": "Prices",
+          "nodeLineageTag": "a71bf850-3046-5539-9c0c-584e1376cdec",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6818.4997970201493,
+            "y": 90.80808054984584
+          },
+          "nodeIndex": "Rupee fall",
+          "nodeLineageTag": "3ac783d6-6539-594a-8a7e-d9a935f71eb8",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1471.3609995090399,
+            "y": 86.3405833178449
+          },
+          "nodeIndex": "Series",
+          "nodeLineageTag": "e6a69733-1467-5cd5-bebd-46f5e315f27c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "ShipTypes",
+          "nodeLineageTag": "ee3390b2-e55e-5b19-bc34-5ba5bbb3987f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7102.4997970201493,
+            "y": 126.80808054984584
+          },
+          "nodeIndex": "Steps",
+          "nodeLineageTag": "7f978015-e25e-59a8-adfb-e16337d3e0e6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.47873171662809,
+            "y": -33.229242463773886
+          },
+          "nodeIndex": "Transits",
+          "nodeLineageTag": "f965b4f8-0727-5e24-8aa3-599e3de54d08",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

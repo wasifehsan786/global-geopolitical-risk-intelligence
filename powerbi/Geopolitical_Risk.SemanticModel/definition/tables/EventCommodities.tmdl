@@ -1,0 +1,69 @@
+table EventCommodities
+	lineageTag: 50a0b438-dc9d-51ff-b124-115c82a4c37e
+
+	column event_id
+		dataType: string
+		isHidden
+		lineageTag: 69250d8d-25de-55a4-a369-02df3114731e
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column commodity
+		dataType: string
+		lineageTag: 71c1436f-5597-5d98-b0ac-d421b2f6a413
+		summarizeBy: none
+		sourceColumn: commodity
+
+	column group
+		dataType: string
+		lineageTag: 61845ff2-a9ca-5f5f-9ddd-9c6da5b837d2
+		summarizeBy: none
+		sourceColumn: group
+
+	column horizon
+		dataType: string
+		lineageTag: 40096448-69c8-5dcb-8f79-deea32c0fa35
+		summarizeBy: none
+		sourceColumn: horizon
+		sortByColumn: horizon_n
+
+	column horizon_n
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f010a1c9-5396-5851-b056-8d7e1701f7b8
+		summarizeBy: none
+		sourceColumn: horizon_n
+
+	column pct_change
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7f17efd9-46cb-5120-8416-dd17da1667ba
+		summarizeBy: none
+		sourceColumn: pct_change
+
+	column z
+		dataType: double
+		formatString: 0.0
+		lineageTag: bb3e5d9c-e257-5dd9-bbae-1bd6626a7f96
+		summarizeBy: none
+		sourceColumn: z
+
+	column unusual
+		dataType: boolean
+		lineageTag: 8d434b59-8683-5479-8f92-c8535df1b8dc
+		summarizeBy: none
+		sourceColumn: unusual
+
+	partition EventCommodities = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_event_commodity_monthly.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"event_id", "commodity", "group", "horizon", "horizon_n", "pct_change", "z", "unusual"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"event_id", type text}, {"commodity", type text}, {"group", type text}, {"horizon", type text}, {"horizon_n", Int64.Type}, {"pct_change", type number}, {"z", type number}, {"unusual", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

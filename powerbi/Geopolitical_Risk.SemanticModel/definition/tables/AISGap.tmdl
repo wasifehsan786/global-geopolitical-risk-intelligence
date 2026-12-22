@@ -1,0 +1,126 @@
+table AISGap
+	lineageTag: b882db96-aa7f-5ec7-b4c6-505cb8820066
+
+	column window_start
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 1d481aae-a36d-54e8-8f4b-45fd1053cad5
+		summarizeBy: none
+		sourceColumn: window_start
+
+		variation Variation
+			isDefault
+			relationship: fce67893-c0d0-4e1a-b9bd-4d714b8be274
+			defaultHierarchy: LocalDateTable_b7e6a661-57bd-4d60-bc97-98e853f8734d.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column window_end
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: fd29b35c-401c-5029-91be-1c1a6b4e99f4
+		summarizeBy: none
+		sourceColumn: window_end
+
+		variation Variation
+			isDefault
+			relationship: caa96a47-b552-48d7-a699-70f0aba935ea
+			defaultHierarchy: LocalDateTable_1853f3e9-cbe2-45d4-98bb-d5faf50eb5b4.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column reported_transits
+		dataType: int64
+		formatString: #,0
+		lineageTag: fac5477a-a923-5446-b9e0-1bace6d3ff40
+		summarizeBy: sum
+		sourceColumn: reported_transits
+
+	column counter
+		dataType: string
+		lineageTag: 4cb790f0-a80e-57c2-a13b-e2d658c297d7
+		summarizeBy: none
+		sourceColumn: counter
+
+	column what_is_counted
+		dataType: string
+		lineageTag: 86947e06-3dbd-5764-8716-d75c9b65cd2c
+		summarizeBy: none
+		sourceColumn: what_is_counted
+
+	column source_name
+		dataType: string
+		lineageTag: 4f7535c1-9638-50dc-b2be-37b3e24a3dba
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column source_url
+		dataType: string
+		lineageTag: b5ddf48b-6077-586d-97de-5cb3b1559d50
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: source_url
+
+	column days
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e2cece5-6efc-5c74-9638-461687a8b5de
+		summarizeBy: sum
+		sourceColumn: days
+
+		annotation SummarizationSetBy = Automatic
+
+	column portwatch_transits
+		dataType: int64
+		formatString: #,0
+		lineageTag: 83a95d7f-d6a9-59a6-a5bb-63f737469426
+		summarizeBy: sum
+		sourceColumn: portwatch_transits
+
+	column reported_per_day
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6bc249c8-78a1-53ec-9253-3b29a1f35492
+		summarizeBy: sum
+		sourceColumn: reported_per_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column portwatch_per_day
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 20ec9721-f544-50a2-b090-45cc777934bd
+		summarizeBy: sum
+		sourceColumn: portwatch_per_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column portwatch_share_pct
+		dataType: double
+		formatString: 0
+		lineageTag: 0b91c49b-903b-50ca-b24a-5d53303d0cd2
+		summarizeBy: sum
+		sourceColumn: portwatch_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column Window
+		dataType: string
+		lineageTag: 8b3f364f-b6c0-5158-b791-059afd6770fe
+		summarizeBy: none
+		sourceColumn: Window
+		sortByColumn: window_start
+
+	partition AISGap = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_hormuz_ais_gap.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"window_start", "window_end", "reported_transits", "counter", "what_is_counted", "source_name", "source_url", "days", "portwatch_transits", "reported_per_day", "portwatch_per_day", "portwatch_share_pct"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"window_start", type date}, {"window_end", type date}, {"reported_transits", Int64.Type}, {"counter", type text}, {"what_is_counted", type text}, {"source_name", type text}, {"source_url", type text}, {"days", Int64.Type}, {"portwatch_transits", Int64.Type}, {"reported_per_day", type number}, {"portwatch_per_day", type number}, {"portwatch_share_pct", type number}}),
+				    Add0 = Table.AddColumn(Typed, "Window", each Date.ToText([window_start], "d MMM") & (if [window_end] = [window_start] then "" else "–" & Date.ToText([window_end], "d MMM")), type text)
+				in
+				    Add0
+
+	annotation PBI_ResultType = Table
+

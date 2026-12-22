@@ -1,0 +1,13 @@
+table 'Freight share'
+	lineageTag: 8a930f21-8aae-5487-8b0d-f852a9e270b8
+
+	column 'Freight share'
+		formatString: 0
+		lineageTag: cefd2dc4-85be-5dd3-a8d5-912d4447305c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Freight share' = calculated
+		mode: import
+		source = GENERATESERIES ( 3, 20, 1 )
+

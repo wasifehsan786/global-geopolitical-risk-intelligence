@@ -1,0 +1,56 @@
+table Commodities
+	lineageTag: 06dd3b96-01cc-5036-b047-35d964108194
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 58f0b10b-0ea8-52e5-be28-6de1db6dd3e9
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 68a9f419-a136-4217-94ea-41bf34a3d9f0
+			defaultHierarchy: LocalDateTable_c8fbf76d-ab0b-4e9e-ac78-410723c0833b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column commodity
+		dataType: string
+		lineageTag: 68846f90-5902-5c64-ab8a-550e3c8f146c
+		summarizeBy: none
+		sourceColumn: commodity
+
+	column group
+		dataType: string
+		lineageTag: d8d01928-b6a7-5e04-a895-a81e31af78cb
+		summarizeBy: none
+		sourceColumn: group
+
+	column unit
+		dataType: string
+		lineageTag: 5bf422e7-409f-584e-ac13-9abad2b1a70d
+		summarizeBy: none
+		sourceColumn: unit
+
+	column price
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 09f5e9fe-7318-583c-ae6d-9d84dfefa845
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Commodities = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_commodity_monthly.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"month", "commodity", "group", "unit", "price"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"month", type date}, {"commodity", type text}, {"group", type text}, {"unit", type text}, {"price", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

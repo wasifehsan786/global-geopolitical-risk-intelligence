@@ -1,0 +1,26 @@
+table Series
+	lineageTag: e6a69733-1467-5cd5-bebd-46f5e315f27c
+
+	column series_id
+		isHidden
+		lineageTag: e0f484e3-96cb-5c9d-a68a-3b143f284b74
+		summarizeBy: none
+		sourceColumn: [series_id]
+
+	column Market
+		lineageTag: f141ea27-7785-5e89-add4-719b56b61843
+		summarizeBy: none
+		sourceColumn: [Market]
+		sortByColumn: Order
+
+	column Order
+		isHidden
+		formatString: 0
+		lineageTag: c88d09a6-a4ad-5769-b49a-43db08ec3fa6
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition Series = calculated
+		mode: import
+		source = DATATABLE ( "series_id", STRING, "Market", STRING, "Order", INTEGER, { { "DCOILBRENTEU", "Brent crude", 1 }, { "DCOILWTICO", "WTI crude", 2 }, { "DHHNGSP", "Henry Hub gas", 3 }, { "DTWEXBGS", "US dollar index", 4 }, { "DEXINUS", "Indian rupee", 5 }, { "DEXCHUS", "Chinese yuan", 6 }, { "DEXJPUS", "Japanese yen", 7 }, { "DEXUSUK", "Pound (USD per GBP)", 8 }, { "DEXUSEU", "Euro (USD per EUR)", 9 } } )
+

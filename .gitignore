@@ -1,8 +1,14 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-data/raw/
 .venv/
 *.pbix.bak
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+logs/
+warehouse/.user.yml

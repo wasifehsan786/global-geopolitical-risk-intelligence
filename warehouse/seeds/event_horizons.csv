@@ -1,0 +1,6 @@
+frequency,horizon_n,horizon
+daily,1,+1d
+daily,5,+5d
+daily,20,+20d
+monthly,1,+1m
+monthly,3,+3m

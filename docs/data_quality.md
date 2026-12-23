@@ -12,7 +12,9 @@
 - Exchange rates positive; inflation between −30% and 100%.
 - Every Pakistan estimate sits inside its own 95% range.
 
-`tests/` adds method tests on hand-built inputs (event-study start point, z-scores, disruption against normal, AIS share) and checks on the committed marts (all 16 present, keys resolve, Hormuz closure visible, nine countries, ranges ordered). The monthly GitHub Actions run re-downloads every source, rebuilds the marts and fails if a table loses rows or changes columns.
+The dbt warehouse adds 69 data tests at every layer (unique keys, relationships, ranges, and three checks on the data: a complete 2023 normal for every focus chokepoint, the Hormuz closure visible, every event since 2019 reaching a price move). Each SQL mart is then reconciled with the independent Python build; any difference stops the build.
+
+`tests/` adds method tests on hand-built inputs (event-study start point, z-scores, disruption against normal, AIS share) and checks on the committed marts (all 16 present, keys resolve, Hormuz closure visible, nine countries, ranges ordered, no NaN anywhere). The monthly GitHub Actions run re-downloads every source, rebuilds the marts and fails if a table loses rows or changes columns.
 
 ## Known gaps and how they are handled
 
@@ -30,6 +32,7 @@
 | FRED rejects custom user-agent strings | Requests are cut off | Loader uses the default client |
 | Events close together share price windows | Their moves cannot be separated | Flagged as overlapping in the event file |
 | Other news in the same window (e.g. the Jan 2024 US freeze) | A large z is not proof of cause | Stated on the Events page and in the methods |
+| WTI settled at −$37.63 on 20 Apr 2020 | Daily log returns undefined for two days; the first version produced NaN z-scores for event E07 and flagged them as unusual | Found by the warehouse reconciliation; z now blank when its window holds an undefined return, and a test rejects NaN in any mart |
 | Saudi and UAE crude partly avoids Hormuz (Yanbu, Fujairah) | Gulf-sourced share overstates Hormuz dependence | Described as an upper bound |
 
 ## Freshness at the last build

@@ -36,6 +36,28 @@ A risk or treasury team at a Pakistani importer, a central-bank or finance-minis
 
 The report reads the Parquet marts in `data/marts` straight from this repository, so it opens with no local setup: open `powerbi/Geopolitical_Risk.pbip` in Power BI Desktop and refresh.
 
+## Warehouse (dbt on BigQuery and DuckDB)
+
+```mermaid
+flowchart LR
+  A[Public APIs] -->|ingest/| B[data/raw<br>Parquet + events CSV]
+  B -->|load_bigquery.py| C[(BigQuery sandbox<br>geo_raw)]
+  B -->|read directly| D[(DuckDB)]
+  C & D --> E[dbt: 11 staging views<br>5 intermediate tables<br>13 marts, 4 seeds]
+  E --> F{Reconcile with<br>Python build}
+  G[analysis/ Polars +<br>statsmodels] --> F
+  F -->|match| H[data/marts<br>16 Parquet tables]
+  G -->|3 regression marts| H
+  H --> I[Power BI]
+```
+
+- **One set of SQL models, two engines.** The same dbt project targets Google BigQuery (free sandbox) and DuckDB. Small macros cover the few places where the two dialects differ (month truncation, date differences, quoting). Anyone can rebuild the whole warehouse locally without a Google account.
+- **Layers:** staging views rename and type the raw tables; intermediate tables hold the 2023 chokepoint normal, numbered trading days with log returns, forward commodity changes and one exchange-rate series per country; marts are what the report reads.
+- **69 data tests** run with every build: unique keys at every layer, relationships between facts and dimensions, value ranges, and three checks on the data itself (every focus chokepoint has all 304 days of its 2023 normal; Hormuz traffic after the closure sits far below normal; every event since 2019 reaches a price move).
+- **Reconciliation:** each of the 13 SQL marts must equal an independent Python (Polars) build of the same table: same rows, columns and types, numbers equal to the 4th decimal. The build stops if one differs. Statistics that belong in Python (the Pakistan regressions with Newey-West errors) stay in Python.
+- **What reconciliation caught:** building the event study twice exposed a bug in the first version. WTI settled at −$37.63 on 20 April 2020, so two daily returns are undefined, and the volatility yardstick for event E07 came out as NaN. Polars ranks NaN above every number, so those three moves were wrongly flagged as unusual. Both builds now leave the z-score blank when its window contains an undefined return. The Brent results are unchanged; the count of unusual moves across all markets fell from 132 to 129.
+- **Keyless cloud access:** GitHub Actions signs in to Google through Workload Identity Federation, limited to this repository. No key file exists anywhere. `warehouse/setup_gcp.sh` creates the project, the restricted service account and the trust in one run.
+
 ## Data (all public, no keys)
 
 | Source | What | Grain |
@@ -66,20 +88,28 @@ The model gets the size of the oil effect on Pakistan's inflation roughly right 
 ## Run it
 
 ```
-pip install -r requirements.txt
-python -m ingest.run        # download every source into data/raw
-python -m analysis.marts    # build and check the 16 marts in data/marts
-python -m pytest -q         # tests
+pip install -r requirements.txt -r warehouse/requirements.txt
+python -m ingest.run                    # optional: download every source again into data/raw
+python -m warehouse.run --publish       # dbt build on DuckDB, reconcile, write data/marts
+python -m pytest -q                     # tests
+
+# BigQuery (after warehouse/setup_gcp.sh, signed in with gcloud auth application-default login)
+GCP_PROJECT=<project id> python -m warehouse.run --target bigquery
 ```
 
-A GitHub Actions workflow runs the tests on every push and, on the 3rd of each month, rebuilds every mart from the live sources and compares it with the committed version.
+`data/raw` holds the snapshot the committed marts were built from (prices to 18 Dec 2026, ship transits to 13 Dec 2026), so every number can be rebuilt without calling an API.
+
+GitHub Actions, on every push: the tests, the full warehouse on DuckDB with its 69 data tests and the reconciliation, and a check that the committed marts are exactly what the warehouse produces. The same build runs on BigQuery once the project's three repository variables are set. On the 3rd of each month it downloads every source again, rebuilds through the warehouse and reports drift.
 
 ## Repository
 
 ```
 ingest/      one loader per source, plus run.py
-analysis/    chokepoints, AIS gap, event study, exposure, Pakistan pass-through, marts, data checks
+warehouse/   dbt project (staging, intermediate, marts, seeds, tests, macros), BigQuery loader,
+             export, reconciliation, runner, Google Cloud set-up script
+analysis/    Python build of every mart (the reconciliation reference), Pakistan pass-through, data checks
 events/      events.csv (39 sourced events), hormuz_external_counts.csv
+data/raw/    the downloaded source files the marts were built from
 data/marts/  16 Parquet tables read by the report
 tests/       method tests, mart tests, rebuild comparison
 powerbi/     Power BI project (PBIP)

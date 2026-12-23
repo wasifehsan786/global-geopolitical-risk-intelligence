@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Every push: tests, then the full warehouse on DuckDB from the committed raw
+  # snapshot (dbt models + 69 data tests + reconciliation with the Python build),
+  # then a check that the committed marts are exactly what the warehouse produces.
   test:
     runs-on: ubuntu-latest
     steps:
@@ -17,10 +20,49 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r warehouse/requirements.txt
       - name: Unit tests and checks on committed marts
         run: python -m pytest -q
+      - name: Warehouse on DuckDB, reconciled with the Python build
+        run: python -m warehouse.run --publish
+        env:
+          MARTS_DIR: /tmp/marts
+      - name: Committed marts match the warehouse output
+        run: python tests/compare_marts.py /tmp/marts --exact
 
+  # The same models on Google BigQuery (sandbox). Runs once the repository
+  # variables GCP_PROJECT, GCP_WIF_PROVIDER and GCP_SERVICE_ACCOUNT exist.
+  # Keyless: GitHub's OIDC token is exchanged for short-lived Google credentials.
+  bigquery:
+    if: github.event_name != 'pull_request' && vars.GCP_PROJECT != ''
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      GCP_PROJECT: ${{ vars.GCP_PROJECT }}
+      BQ_LOCATION: ${{ vars.BQ_LOCATION || 'US' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r warehouse/requirements.txt
+      - name: Load raw tables, dbt build on BigQuery, reconcile with the Python build
+        run: python -m warehouse.run --target bigquery --publish
+        env:
+          MARTS_DIR: /tmp/marts_bq
+      - name: BigQuery marts match the committed marts
+        run: python tests/compare_marts.py /tmp/marts_bq --exact
+
+  # Monthly: download every source again, rebuild through the warehouse and
+  # report drift. The refreshed raw files and marts are kept as an artifact.
   rebuild:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: test
@@ -33,14 +75,16 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r warehouse/requirements.txt
       - name: Download every source
         run: python -m ingest.run
-      - name: Rebuild marts with data-quality checks
-        run: python -m analysis.marts
+      - name: Rebuild through the warehouse (DuckDB) with tests and reconciliation
+        run: python -m warehouse.run --publish
       - name: Compare with committed marts
         run: python tests/compare_marts.py /tmp/marts
       - uses: actions/upload-artifact@v4
         with:
-          name: refreshed-marts
-          path: /tmp/marts
+          name: refreshed-data
+          path: |
+            data/raw
+            /tmp/marts

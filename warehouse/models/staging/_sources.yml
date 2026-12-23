@@ -1,0 +1,42 @@
+version: 2
+
+# Raw tables as downloaded by `python -m ingest.run`, unchanged.
+# BigQuery: loaded into the geo_raw dataset by warehouse/load_bigquery.py.
+# DuckDB: read straight from the Parquet and CSV files.
+sources:
+  - name: raw
+    schema: geo_raw
+    tables:
+      - name: portwatch_daily
+        description: IMF PortWatch daily transit counts by chokepoint and vessel type
+        config: {meta: {external_location: "read_parquet('{{ env_var('GEO_RAW_DIR', 'data/raw') }}/portwatch_daily.parquet')"}}
+      - name: portwatch_chokepoints
+        description: IMF PortWatch chokepoint reference (location, top cargo)
+        config: {meta: {external_location: "read_parquet('{{ env_var('GEO_RAW_DIR', 'data/raw') }}/portwatch_chokepoints.parquet')"}}
+      - name: fred_daily
+        description: FRED daily prices and exchange rates
+        config: {meta: {external_location: "read_parquet('{{ env_var('GEO_RAW_DIR', 'data/raw') }}/fred_daily.parquet')"}}
+      - name: pinksheet_monthly
+        description: World Bank Pink Sheet monthly commodity prices
+        config: {meta: {external_location: "read_parquet('{{ env_var('GEO_RAW_DIR', 'data/raw') }}/pinksheet_monthly.parquet')"}}
+      - name: imf_cpi_monthly
+        description: IMF CPI by group (index, year-on-year change, weight)
+        config: {meta: {external_location: "read_parquet('{{ env_var('GEO_RAW_DIR', 'data/raw') }}/imf_cpi_monthly.parquet')"}}
+      - name: imf_fx_monthly
+        description: IMF exchange rates, local currency per US dollar
+        config: {meta: {external_location: "read_parquet('{{ env_var('GEO_RAW_DIR', 'data/raw') }}/imf_fx_monthly.parquet')"}}
+      - name: comtrade_imports
+        description: UN Comtrade annual trade by country, flow, HS chapter and partner
+        config: {meta: {external_location: "read_parquet('{{ env_var('GEO_RAW_DIR', 'data/raw') }}/comtrade_imports.parquet')"}}
+      - name: comtrade_pak_monthly
+        description: UN Comtrade monthly Pakistan fuel imports
+        config: {meta: {external_location: "read_parquet('{{ env_var('GEO_RAW_DIR', 'data/raw') }}/comtrade_pak_monthly.parquet')"}}
+      - name: wdi_annual
+        description: World Bank WDI annual indicators
+        config: {meta: {external_location: "read_parquet('{{ env_var('GEO_RAW_DIR', 'data/raw') }}/wdi_annual.parquet')"}}
+      - name: events
+        description: Hand-sourced dated events, one source link each (events/events.csv)
+        config: {meta: {external_location: "read_csv('{{ env_var('GEO_EVENTS_DIR', 'events') }}/events.csv', header = true)"}}
+      - name: hormuz_external_counts
+        description: Independently reported Hormuz transit counts (events/hormuz_external_counts.csv)
+        config: {meta: {external_location: "read_csv('{{ env_var('GEO_EVENTS_DIR', 'events') }}/hormuz_external_counts.csv', header = true)"}}

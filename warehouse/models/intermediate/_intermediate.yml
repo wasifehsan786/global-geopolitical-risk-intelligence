@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_chokepoint_normal
+    description: Average daily transits per chokepoint, 1 Jan to 31 Oct 2023.
+    columns:
+      - name: chokepoint_id
+        tests: [unique, not_null]
+      - name: normal_daily
+        tests: [not_null, {in_range: {arguments: {min_value: 0}}}]
+  - name: int_price_returns
+    description: Event-study price series numbered by trading day, with daily log returns.
+    tests:
+      - unique_combination: {arguments: {columns: [series_id, day_n]}}
+  - name: int_commodity_changes
+    description: Pink Sheet prices numbered by month, with 1- and 3-month forward log changes.
+    tests:
+      - unique_combination: {arguments: {columns: [commodity, month_n]}}
+  - name: int_fx_monthly
+    tests:
+      - unique_combination: {arguments: {columns: [iso3, month]}}
+  - name: int_brent_monthly
+    columns:
+      - name: month
+        tests: [unique, not_null]

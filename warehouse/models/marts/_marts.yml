@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: dim_events
+    description: Dated events 2019-2026, one source link each.
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: chokepoint
+        tests:
+          - relationships: {arguments: {to: ref('dim_chokepoint'), field: chokepoint}}
+
+  - name: dim_chokepoint
+    columns:
+      - name: chokepoint_id
+        tests: [unique, not_null]
+      - name: chokepoint
+        tests: [unique, not_null]
+
+  - name: fact_chokepoint_daily
+    description: Daily transits, 7-day mean and % against the 2023 normal.
+    tests:
+      - unique_combination: {arguments: {columns: [chokepoint_id, date]}}
+    columns:
+      - name: chokepoint_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_chokepoint'), field: chokepoint_id}}
+      - name: normal_daily
+        tests: [not_null, {in_range: {arguments: {min_value: 0}}}]
+
+  - name: fact_chokepoint_monthly
+    tests:
+      - unique_combination: {arguments: {columns: [chokepoint_id, month, vessel_type]}}
+    columns:
+      - name: days
+        tests: [{in_range: {arguments: {min_value: 1, max_value: 31}}}]
+
+  - name: fact_route_diversion
+    tests:
+      - unique_combination: {arguments: {columns: [route, month]}}
+
+  - name: fact_hormuz_ais_gap
+    columns:
+      - name: window_start
+        tests: [unique, not_null]
+      - name: portwatch_share_pct
+        tests: [{in_range: {arguments: {min_value: 0}}}]
+
+  - name: fact_event_price_daily
+    description: Price move after each event against normal volatility (z-score).
+    tests:
+      - unique_combination: {arguments: {columns: [event_id, series_id, horizon]}}
+    columns:
+      - name: event_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_events'), field: event_id}}
+      - name: pct_change
+        description: Henry Hub rose 319% in the January 2024 freeze, hence the wide upper bound.
+        tests: [not_null, {in_range: {arguments: {min_value: -90, max_value: 500}}}]
+
+  - name: fact_event_commodity_monthly
+    tests:
+      - unique_combination: {arguments: {columns: [event_id, commodity, horizon]}}
+    columns:
+      - name: event_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_events'), field: event_id}}
+
+  - name: fact_prices_daily
+    tests:
+      - unique_combination: {arguments: {columns: [series_id, date]}}
+
+  - name: fact_commodity_monthly
+    tests:
+      - unique_combination: {arguments: {columns: [commodity, month]}}
+    columns:
+      - name: price
+        tests: [not_null, {in_range: {arguments: {min_value: 0}}}]
+
+  - name: fact_country_year
+    description: Exposure ratios per country and year (upper bound for Gulf fuel).
+    tests:
+      - unique_combination: {arguments: {columns: [iso3, year]}}
+    columns:
+      - name: gulf_share_of_fuel_imports_pct
+        tests: [{in_range: {arguments: {min_value: 0, max_value: 100}}}]
+      - name: fuel_imports_usd
+        tests: [{in_range: {arguments: {min_value: 0}}}]
+
+  - name: fact_country_month
+    tests:
+      - unique_combination: {arguments: {columns: [iso3, month]}}
+    columns:
+      - name: lcu_per_usd
+        tests: [{in_range: {arguments: {min_value: 0}}}]
+      - name: cpi_yoy_pct
+        tests: [{in_range: {arguments: {min_value: -30, max_value: 100}}}]
+
+  - name: fact_pak_monthly
+    columns:
+      - name: month
+        tests: [unique, not_null]

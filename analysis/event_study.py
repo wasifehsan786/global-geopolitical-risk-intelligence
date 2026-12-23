@@ -10,6 +10,9 @@ Monthly series (Pink Sheet): change from the month before the event to 1 and 3
 months after it, against the spread of all same-length changes in the previous
 60 months.
 
+A z is left blank when the volatility window contains an undefined return
+(a negative price), rather than guessing a yardstick.
+
 A large z says the move was unusual for that market at that time. It does not
 prove the event caused it: other news lands in the same window.
 """
@@ -32,7 +35,10 @@ def _daily_one(px, event_date):
         return []
     base = before["value"][-1]
     lr = before.select(pl.col("value").log().diff()).to_series().drop_nulls()
-    sd = lr[-260:-20].std()
+    window = lr[-260:-20]
+    # A return is undefined across a non-positive price (WTI closed at -37.63 on
+    # 20 April 2020). If the window holds one, there is no yardstick: z is blank.
+    sd = None if window.is_nan().any() or window.is_infinite().any() else window.std()
     out = []
     for h in DAILY_H:
         if after.height < h:

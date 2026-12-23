@@ -60,3 +60,20 @@ def test_pakistan_baseline(m):
     b = m["pak_baseline"].row(0, named=True)
     assert 5e9 < b["fuel_import_bill_usd"] < 40e9
     assert b["gdp_usd"] > 1e11
+
+
+def test_no_nan_in_any_mart(m):
+    # NaN is not a blank: it compares as larger than any number, so it can
+    # silently pass a threshold such as |z| >= 1.96.
+    for name, df in m.items():
+        for c, t in df.schema.items():
+            if t.is_float():
+                assert not df[c].is_nan().any(), f"{name}.{c} has NaN"
+
+
+def test_undefined_return_gives_blank_z(m):
+    # WTI settled at -37.63 on 20 April 2020; the yardstick window for E07 holds
+    # that day, so its z-scores must be blank and never flagged as unusual.
+    e = m["fact_event_price_daily"].filter((pl.col("event_id") == "E07") & (pl.col("series_id") == "DCOILWTICO"))
+    assert e.height == 3
+    assert e["z"].is_null().all() and e["unusual"].is_null().all()

@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_portwatch_daily
+    description: One row per chokepoint per day, counts by vessel type.
+    tests:
+      - unique_combination: {arguments: {columns: [chokepoint_id, date]}}
+    columns:
+      - name: n_total
+        tests: [not_null, {in_range: {arguments: {min_value: 0}}}]
+  - name: stg_portwatch_chokepoints
+    columns:
+      - name: chokepoint_id
+        tests: [unique, not_null]
+  - name: stg_fred_daily
+    tests:
+      - unique_combination: {arguments: {columns: [series_id, date]}}
+    columns:
+      - name: value
+        description: WTI settled at -37.63 dollars on 20 April 2020, so prices are allowed below zero but not far below.
+        tests: [not_null, {in_range: {arguments: {min_value: -50}}}]
+  - name: stg_pinksheet_monthly
+    tests:
+      - unique_combination: {arguments: {columns: [commodity, month]}}
+    columns:
+      - name: price
+        tests: [not_null, {in_range: {arguments: {min_value: 0}}}]
+  - name: stg_imf_cpi_monthly
+    tests:
+      - unique_combination: {arguments: {columns: [iso3, month, cpi_group, measure]}}
+  - name: stg_imf_fx_monthly
+    tests:
+      - unique_combination: {arguments: {columns: [iso3, month]}}
+  - name: stg_comtrade_annual
+    tests:
+      - unique_combination: {arguments: {columns: [iso3, year, flow, hs, partner_code]}}
+    columns:
+      - name: flow
+        tests: [{accepted_values: {arguments: {values: ['M', 'X']}}}]
+  - name: stg_wdi_annual
+    tests:
+      - unique_combination: {arguments: {columns: [iso3, year, indicator_id]}}
+  - name: stg_events
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: date
+        tests: [not_null]
+      - name: source_url
+        description: Every event carries the link it was taken from.
+        tests: [not_null]
+  - name: stg_hormuz_external_counts
+    columns:
+      - name: window_start
+        tests: [unique, not_null]

@@ -1,0 +1,21 @@
+# Two engines, one set of models.
+#   duckdb   - local file, no account needed (default; used by CI on every push)
+#   bigquery - Google BigQuery sandbox; credentials come from Application Default
+#              Credentials (gcloud auth, or keyless Workload Identity in GitHub Actions)
+geo_warehouse:
+  target: "{{ env_var('GEO_TARGET', 'duckdb') }}"
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('GEO_DUCKDB_PATH', 'warehouse/geo.duckdb') }}"
+      schema: geo
+      threads: 4
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'unset') }}"
+      dataset: geo
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4
+      job_execution_timeout_seconds: 600
+      priority: interactive

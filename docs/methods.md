@@ -16,6 +16,7 @@ Events less than four weeks apart share price windows (for example 28 Feb and 1 
 - Move: the change to 1, 5 and 20 trading days after.
 - Yardstick: the standard deviation of daily log returns over trading days −260 to −21 before the event, scaled by the square root of the horizon.
 - z = log move ÷ yardstick. |z| ≥ 1.96 is flagged as unusual.
+- A log return is undefined across a negative price (WTI settled at −$37.63 on 20 April 2020). When the yardstick window holds such a day, z is left blank and the move is not flagged; this affects WTI for event E07 only.
 
 **Monthly commodities (Pink Sheet):** the change from the month before the event to 1 and 3 months after, against the spread of all same-length changes in the previous 60 months.
 
@@ -77,3 +78,21 @@ Both regressions use Newey-West standard errors with 12 lags, because overlappin
 Low and high values use the ends of the 95% ranges. The freight share starts at 9%, UNCTAD's estimate of transport costs as a share of import value (Review of Maritime Transport 2015).
 
 **Back-test.** Fitted to February 2026, the inflation model was asked how much of the change in inflation since February the oil channel accounts for. Actual inflation (measured, like the model, as the 12-month log change) rose 3.6 points by April and 4.3 by May; the model's oil channel stayed near zero until August and peaked at 6.6 points (range 1.1–12.1) in October. The size is in the right range but the timing is wrong: Pakistan resets petrol prices every fortnight, so the 2026 shock reached prices within weeks, not the six months history suggests. That is why the simulator gives a within-a-year effect and no monthly path.
+
+## 7. Warehouse and reconciliation (`warehouse/`)
+
+The marts are built in SQL by dbt, in Google BigQuery or DuckDB from the same models, and then checked against the Python code in `analysis/`, which builds the same tables independently with Polars.
+
+| Layer | Contents |
+|---|---|
+| Seeds | The nine countries, the seven focus chokepoints, event-study horizons, the nine daily price series |
+| Staging (11 views) | One per raw table: names and types only, no logic |
+| Intermediate (5 tables) | 2023 chokepoint normal; trading days numbered with daily log returns; commodity prices numbered with 1- and 3-month forward changes; one monthly exchange-rate series per country; monthly Brent |
+| Marts (13 tables) | Everything the report reads except the three Pakistan regression tables |
+
+Trading days and months are counted as row numbers, not calendar days, so "20 trading days after" and "trading days −260 to −21" mean exactly what they mean in the Python version.
+
+**Reconciliation rule.** Same rows, columns and types; text, dates and flags identical; numbers equal to the 4th decimal. A planted error of 0.01 in one cell, one changed word or one missing row each stops the build (checked when the rule was written).
+
+**Where the two engines differ.** Month truncation, date differences and quoting of the column name `group`. Four small macros in `warehouse/macros/portable.sql` cover them. BigQuery also rejects the logarithm of a negative number where DuckDB returns NaN, so log returns across a non-positive price are set to blank explicitly in both.
+

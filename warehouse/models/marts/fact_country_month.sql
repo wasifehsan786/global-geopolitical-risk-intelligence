@@ -5,7 +5,7 @@ with inflation as (
     from {{ ref('stg_imf_cpi_monthly') }}
     where cpi_group = 'All items' and measure = 'YOY_PCH_PA_PT'
 ),
-groups as (
+cpi_groups as (
     select
         iso3, month,
         max(case when cpi_group = 'Food'               then value end) as food_cpi_yoy_pct,
@@ -24,7 +24,7 @@ fx_base as (
 keys as (
     select iso3, month from inflation
     union distinct
-    select iso3, month from groups
+    select iso3, month from cpi_groups
     union distinct
     select iso3, month from fx
 )
@@ -38,7 +38,7 @@ select
 from keys as k
 inner join {{ ref('countries') }} as c using (iso3)
 left join inflation as i on i.iso3 = k.iso3 and i.month = k.month
-left join groups    as g on g.iso3 = k.iso3 and g.month = k.month
+left join cpi_groups as g on g.iso3 = k.iso3 and g.month = k.month
 left join fx        as f on f.iso3 = k.iso3 and f.month = k.month
 left join fx_base   as b on b.iso3 = k.iso3
 where k.month >= {{ date_lit('2019-01-01') }}

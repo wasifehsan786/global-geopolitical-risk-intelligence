@@ -60,5 +60,3 @@ table Chokepoints
 				in
 				    Typed
 
-	annotation PBI_ResultType = Table
-

@@ -14,13 +14,6 @@ table Events
 		summarizeBy: none
 		sourceColumn: date
 
-		variation Variation
-			isDefault
-			relationship: 1edb1539-d921-40e4-ac49-12075bd6e326
-			defaultHierarchy: LocalDateTable_7e15450a-bb52-4db4-8729-305179a80cd3.'Date Hierarchy'
-
-		annotation UnderlyingDateTimeDataType = Date
-
 	column event
 		dataType: string
 		lineageTag: 71fa848d-216c-54bb-bee6-d80b0605ad5b
@@ -68,10 +61,8 @@ table Events
 		dataType: int64
 		formatString: 0
 		lineageTag: 0a901779-5489-55d6-a655-ea4f6d211ad0
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: year
-
-		annotation SummarizationSetBy = Automatic
 
 	column overlaps_previous
 		dataType: boolean
@@ -84,10 +75,8 @@ table Events
 		isHidden
 		formatString: 0
 		lineageTag: adfbf3b0-8306-5167-a0ee-e02d4d20d617
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: event_order
-
-		annotation SummarizationSetBy = Automatic
 
 	column 'Dated event'
 		dataType: string
@@ -106,6 +95,4 @@ table Events
 				    Add0 = Table.AddColumn(Typed, "Dated event", each Date.ToText([date], "dd MMM yyyy") & "  " & [event], type text)
 				in
 				    Add0
-
-	annotation PBI_ResultType = Table
 

@@ -8,39 +8,26 @@ table PakMonthly
 		summarizeBy: none
 		sourceColumn: month
 
-		variation Variation
-			isDefault
-			relationship: 11e34232-6665-4107-b791-f74731be0b43
-			defaultHierarchy: LocalDateTable_f4fc2195-036d-4f45-9118-5440e1746a3c.'Date Hierarchy'
-
-		annotation UnderlyingDateTimeDataType = Date
-
 	column brent_usd
 		dataType: double
 		formatString: #,0.0
 		lineageTag: 9cc4667d-5483-5f91-b110-3c381290c675
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: brent_usd
-
-		annotation SummarizationSetBy = Automatic
 
 	column pkr_per_usd
 		dataType: double
 		formatString: #,0.0
 		lineageTag: 9dd4e45c-4cd6-5524-9a33-02a379e09c34
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: pkr_per_usd
-
-		annotation SummarizationSetBy = Automatic
 
 	column brent_pkr
 		dataType: double
 		formatString: #,0
 		lineageTag: c35623c0-0007-5137-b650-3e1b79ee0179
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: brent_pkr
-
-		annotation SummarizationSetBy = Automatic
 
 	column fuel_imports_usd
 		dataType: double
@@ -53,19 +40,15 @@ table PakMonthly
 		dataType: double
 		formatString: 0.0
 		lineageTag: fee35165-64bc-5d4e-89a3-df7085816dca
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: cpi_index
-
-		annotation SummarizationSetBy = Automatic
 
 	column inflation_pct
 		dataType: double
 		formatString: 0.0
 		lineageTag: ad1859d9-22d7-5ff1-9018-e909427726d8
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: inflation_pct
-
-		annotation SummarizationSetBy = Automatic
 
 	partition PakMonthly = m
 		mode: import
@@ -76,6 +59,4 @@ table PakMonthly
 				    Typed = Table.TransformColumnTypes(Kept, {{"month", type date}, {"brent_usd", type number}, {"pkr_per_usd", type number}, {"brent_pkr", type number}, {"fuel_imports_usd", type number}, {"cpi_index", type number}, {"inflation_pct", type number}})
 				in
 				    Typed
-
-	annotation PBI_ResultType = Table
 

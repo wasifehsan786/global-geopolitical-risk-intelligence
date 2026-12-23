@@ -16,8 +16,6 @@ table Transits
 		summarizeBy: none
 		sourceColumn: date
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	column n_total
 		dataType: int64
 		formatString: #,0
@@ -97,6 +95,4 @@ table Transits
 				    Typed = Table.TransformColumnTypes(Kept, {{"chokepoint_id", type text}, {"date", type date}, {"n_total", Int64.Type}, {"n_tanker", Int64.Type}, {"n_container", Int64.Type}, {"n_dry_bulk", Int64.Type}, {"transits_7d", type number}, {"tankers_7d", type number}, {"normal_daily", type number}, {"normal_tanker", type number}, {"pct_vs_normal", type number}, {"tanker_pct_vs_normal", type number}})
 				in
 				    Typed
-
-	annotation PBI_ResultType = Table
 

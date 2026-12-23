@@ -1,0 +1,20 @@
+table 'Exposure measure'
+	lineageTag: 8f5502c6-76cc-5761-b00c-cf13eab9587b
+
+	column Measure
+		lineageTag: 62f53212-eacd-5a11-a519-cd472d532247
+		summarizeBy: none
+		sourceColumn: [Measure]
+		sortByColumn: Order
+
+	column Order
+		isHidden
+		formatString: 0
+		lineageTag: a7cf7f95-7b05-5235-a417-79a4feb9bd77
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition 'Exposure measure' = calculated
+		mode: import
+		source = DATATABLE ( "Measure", STRING, "Order", INTEGER, { { "Gulf fuel, % GDP", 1 }, { "Fuel share of imports, %", 2 }, { "Food + fertiliser, % GDP", 3 }, { "Reserves, months", 4 }, { "Current account, % GDP", 5 } } )
+

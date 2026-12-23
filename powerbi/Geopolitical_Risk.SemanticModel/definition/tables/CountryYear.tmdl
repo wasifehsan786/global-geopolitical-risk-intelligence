@@ -102,5 +102,3 @@ table CountryYear
 				in
 				    Typed
 
-	annotation PBI_ResultType = Table
-

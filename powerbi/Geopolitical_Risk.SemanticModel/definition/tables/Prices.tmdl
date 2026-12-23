@@ -9,8 +9,6 @@ table Prices
 		summarizeBy: none
 		sourceColumn: date
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	column series_id
 		dataType: string
 		isHidden
@@ -46,6 +44,4 @@ table Prices
 				    Typed = Table.TransformColumnTypes(Kept, {{"date", type date}, {"series_id", type text}, {"series", type text}, {"unit", type text}, {"value", type number}})
 				in
 				    Typed
-
-	annotation PBI_ResultType = Table
 

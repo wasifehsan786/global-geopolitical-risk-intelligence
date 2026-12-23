@@ -39,5 +39,3 @@ table PakBaseline
 				in
 				    Typed
 
-	annotation PBI_ResultType = Table
-

@@ -65,5 +65,3 @@ table EventCommodities
 				in
 				    Typed
 
-	annotation PBI_ResultType = Table
-

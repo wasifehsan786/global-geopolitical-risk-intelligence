@@ -8,57 +8,40 @@ table PakBacktest
 		summarizeBy: none
 		sourceColumn: month
 
-		variation Variation
-			isDefault
-			relationship: 86561f4c-c66c-4f6d-bf88-f24776fe5ccb
-			defaultHierarchy: LocalDateTable_44c72cfa-6e55-4a23-888a-205ecd4acc6a.'Date Hierarchy'
-
-		annotation UnderlyingDateTimeDataType = Date
-
 	column actual_inflation_pct
 		dataType: double
 		formatString: 0.0
 		lineageTag: 39da5604-a33b-5e00-835e-6a6a16779edb
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: actual_inflation_pct
-
-		annotation SummarizationSetBy = Automatic
 
 	column actual_change_pts
 		dataType: double
 		formatString: 0.0
 		lineageTag: 47ec0510-2b04-59bf-a0ec-c6ffcf752cd3
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: actual_change_pts
-
-		annotation SummarizationSetBy = Automatic
 
 	column oil_attributable_pts
 		dataType: double
 		formatString: 0.0
 		lineageTag: 5389edcb-a896-5c36-9166-8605fb092211
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: oil_attributable_pts
-
-		annotation SummarizationSetBy = Automatic
 
 	column oil_attributable_low_pts
 		dataType: double
 		formatString: 0.0
 		lineageTag: 43de4874-ee97-518a-acae-f67f08ce02ff
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: oil_attributable_low_pts
-
-		annotation SummarizationSetBy = Automatic
 
 	column oil_attributable_high_pts
 		dataType: double
 		formatString: 0.0
 		lineageTag: 71f921c0-eab1-5bcc-8219-03f64b86940d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: oil_attributable_high_pts
-
-		annotation SummarizationSetBy = Automatic
 
 	column out_of_sample
 		dataType: boolean
@@ -75,6 +58,4 @@ table PakBacktest
 				    Typed = Table.TransformColumnTypes(Kept, {{"month", type date}, {"actual_inflation_pct", type number}, {"actual_change_pts", type number}, {"oil_attributable_pts", type number}, {"oil_attributable_low_pts", type number}, {"oil_attributable_high_pts", type number}, {"out_of_sample", type logical}})
 				in
 				    Typed
-
-	annotation PBI_ResultType = Table
 

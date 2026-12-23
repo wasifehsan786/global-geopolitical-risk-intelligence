@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "6dddcb2dd13c5fec872f",
+  "name": "238f7fec69b551958362",
   "position": {
-    "x": 14,
-    "y": 156,
-    "z": 24000,
-    "height": 262,
-    "width": 620,
-    "tabOrder": 24000
+    "x": 644,
+    "y": 428,
+    "z": 30000,
+    "height": 280,
+    "width": 622,
+    "tabOrder": 30000
   },
   "visual": {
-    "visualType": "ribbonChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,19 +20,19 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "CountryYear"
+                      "Entity": "CountryMonth"
                     }
                   },
-                  "Property": "year"
+                  "Property": "month"
                 }
               },
-              "queryRef": "CountryYear.year",
-              "nativeQueryRef": "year",
+              "queryRef": "CountryMonth.month",
+              "nativeQueryRef": "month",
               "active": true
             }
           ]
         },
-        "Series": {
+        "Rows": {
           "projections": [
             {
               "field": {
@@ -60,18 +60,61 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Gulf Fuel % GDP"
+                  "Property": "CPI YoY"
                 }
               },
-              "queryRef": "_Measures.Gulf Fuel % GDP",
-              "nativeQueryRef": "Gulf Fuel % GDP",
-              "displayName": "Gulf fuel imports, % of GDP"
+              "queryRef": "_Measures.CPI YoY",
+              "nativeQueryRef": "CPI YoY",
+              "displayName": "Inflation, year on year"
             }
           ]
         }
       }
     },
     "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7FB3D1'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.CPI YoY"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.5D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.CPI YoY"
+          }
+        }
+      ],
       "categoryAxis": [
         {
           "properties": {
@@ -114,13 +157,6 @@
                 }
               }
             },
-            "innerPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "18D"
-                }
-              }
-            },
             "gridlineShow": {
               "expr": {
                 "Literal": {
@@ -148,7 +184,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -198,58 +234,20 @@
           }
         }
       ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#EEF2F5'"
-                    }
-                  }
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
       "legend": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bottom'"
+                  "Value": "'Top'"
                 }
               }
             },
@@ -281,13 +279,87 @@
           }
         }
       ],
-      "ribbonBands": [
+      "smallMultiplesLayout": [
         {
           "properties": {
-            "show": {
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "gridPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "gridLineShow": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "gridLineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#33465A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2C38'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subheader": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#93A5B5'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
@@ -438,7 +510,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Exposure ranking by year: Gulf fuel imports, % of GDP'"
+                  "Value": "'Annual inflation since 2025'"
                 }
               }
             },
@@ -483,7 +555,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Exposure ribbon chart'"
+                  "Value": "'Inflation small multiples'"
                 }
               }
             }
@@ -491,5 +563,57 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterfa3a0c029e03527e915d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CountryMonth"
+              }
+            },
+            "Property": "month"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "CountryMonth",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "d"
+                        }
+                      },
+                      "Property": "month"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "datetime'2025-01-01T00:00:00'"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

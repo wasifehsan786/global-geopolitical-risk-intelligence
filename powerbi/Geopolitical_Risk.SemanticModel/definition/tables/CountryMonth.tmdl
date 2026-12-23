@@ -15,57 +15,40 @@ table CountryMonth
 		summarizeBy: none
 		sourceColumn: month
 
-		variation Variation
-			isDefault
-			relationship: c6b3a487-449f-4738-aa20-a55d9ea67759
-			defaultHierarchy: LocalDateTable_f298acb1-7bd2-4ad1-9611-5e4817faf62c.'Date Hierarchy'
-
-		annotation UnderlyingDateTimeDataType = Date
-
 	column cpi_yoy_pct
 		dataType: double
 		formatString: 0.0
 		lineageTag: a164b2c6-71ba-5735-a419-cf502750e686
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: cpi_yoy_pct
-
-		annotation SummarizationSetBy = Automatic
 
 	column food_cpi_yoy_pct
 		dataType: double
 		formatString: 0.0
 		lineageTag: be739b5f-fba3-597f-ba53-b506fa0ce613
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: food_cpi_yoy_pct
-
-		annotation SummarizationSetBy = Automatic
 
 	column transport_cpi_yoy_pct
 		dataType: double
 		formatString: 0.0
 		lineageTag: c8e3527d-b99e-5d5d-95b9-5522bfa3e38f
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: transport_cpi_yoy_pct
-
-		annotation SummarizationSetBy = Automatic
 
 	column lcu_per_usd
 		dataType: double
 		formatString: #,0.00
 		lineageTag: a31888ca-70b2-558f-bbf0-0a740d141e28
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: lcu_per_usd
-
-		annotation SummarizationSetBy = Automatic
 
 	column fx_index_feb26
 		dataType: double
 		formatString: 0.0
 		lineageTag: bd0b3ce3-ddc3-52ab-b8cb-bf8bc2bb45d0
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: fx_index_feb26
-
-		annotation SummarizationSetBy = Automatic
 
 	column fx_basis
 		dataType: string
@@ -82,6 +65,4 @@ table CountryMonth
 				    Typed = Table.TransformColumnTypes(Kept, {{"iso3", type text}, {"month", type date}, {"cpi_yoy_pct", type number}, {"food_cpi_yoy_pct", type number}, {"transport_cpi_yoy_pct", type number}, {"lcu_per_usd", type number}, {"fx_index_feb26", type number}, {"fx_basis", type text}})
 				in
 				    Typed
-
-	annotation PBI_ResultType = Table
 

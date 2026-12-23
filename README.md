@@ -24,7 +24,7 @@ A risk or treasury team at a Pakistani importer, a central-bank or finance-minis
 | **Events** | 39 dated events with sources; Brent five days later against its normal range; filter by type and region |
 | **Energy & food** | Pick any event: moves in 9 markets (1, 5, 20 days) and 15 commodities (1 and 3 months); 15 price panels indexed to Feb 2026 |
 | **Chokepoints** | 28 chokepoints by position, ships by type, Hormuz AIS undercount, seven chokepoints against their 2023 normal, tankers vs all ships |
-| **Countries** | Exposure ranking by year, exposure vs 2026 inflation change, country ledger, inflation small multiples |
+| **Countries** | Exposure ranking by year with a switch between five measures (Gulf fuel, fuel share of imports, food and fertiliser, reserves, current account), exposure vs 2026 inflation change, country ledger, inflation small multiples |
 | **Pakistan** | Sliders for oil, freight, freight share and rupee; bill, current-account and inflation ranges; waterfall; back-test; fuel bill vs Brent since 2019 |
 | **Event file** | Drill-through from any event: Brent ±60 days, market-move matrix, the chokepoint ±120 days, commodities three months on |
 

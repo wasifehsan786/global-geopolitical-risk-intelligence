@@ -33,28 +33,22 @@ table EventPrices
 		isHidden
 		formatString: 0
 		lineageTag: d21e2a6d-9820-5b7e-849c-ca61b7272f07
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: horizon_n
-
-		annotation SummarizationSetBy = Automatic
 
 	column pct_change
 		dataType: double
 		formatString: 0.0
 		lineageTag: 24d506c1-2a68-5fd3-be98-71c0f49b243f
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: pct_change
-
-		annotation SummarizationSetBy = Automatic
 
 	column z
 		dataType: double
 		formatString: 0.0
 		lineageTag: b1a056a4-6614-58b2-8e66-1754486d04c8
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: z
-
-		annotation SummarizationSetBy = Automatic
 
 	column unusual
 		dataType: boolean
@@ -66,19 +60,15 @@ table EventPrices
 		dataType: double
 		formatString: #,0.00
 		lineageTag: a2d45f05-353a-5bfe-a139-f67e2c38eaec
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: base_value
-
-		annotation SummarizationSetBy = Automatic
 
 	column end_value
 		dataType: double
 		formatString: #,0.00
 		lineageTag: 44e5c830-46a7-5ea7-aa7d-f45afb74308d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: end_value
-
-		annotation SummarizationSetBy = Automatic
 
 	column end_date
 		dataType: dateTime
@@ -86,13 +76,6 @@ table EventPrices
 		lineageTag: 39f1fb25-54b0-50a0-8bf4-91ec08b89ffd
 		summarizeBy: none
 		sourceColumn: end_date
-
-		variation Variation
-			isDefault
-			relationship: 5b9a748c-dcb0-4203-931d-256f0017d33f
-			defaultHierarchy: LocalDateTable_e0c7b616-497c-4540-afa7-853ed0860aed.'Date Hierarchy'
-
-		annotation UnderlyingDateTimeDataType = Date
 
 	partition EventPrices = m
 		mode: import
@@ -103,6 +86,4 @@ table EventPrices
 				    Typed = Table.TransformColumnTypes(Kept, {{"event_id", type text}, {"series_id", type text}, {"series", type text}, {"horizon", type text}, {"horizon_n", Int64.Type}, {"pct_change", type number}, {"z", type number}, {"unusual", type logical}, {"base_value", type number}, {"end_value", type number}, {"end_date", type date}})
 				in
 				    Typed
-
-	annotation PBI_ResultType = Table
 

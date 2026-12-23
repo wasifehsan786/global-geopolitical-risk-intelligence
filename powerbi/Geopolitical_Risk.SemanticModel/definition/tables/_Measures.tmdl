@@ -733,6 +733,16 @@ table _Measures
 		displayFolder: 2 Chokepoints
 		lineageTag: 6304d66a-bdf9-53a6-8d4b-f847a6060de1
 
+	/// The measure picked on the Countries page; units in the chart title.
+	measure 'Exposure Value' = VAR m = SELECTEDVALUE ( 'Exposure measure'[Measure], "Gulf fuel, % GDP" ) RETURN SWITCH ( m, "Gulf fuel, % GDP", AVERAGE ( CountryYear[gulf_fuel_imports_pct_gdp] ), "Fuel share of imports, %", AVERAGE ( CountryYear[fuel_share_of_imports_pct] ), "Food + fertiliser, % GDP", AVERAGE ( CountryYear[food_fert_imports_pct_gdp] ), "Reserves, months", AVERAGE ( CountryYear[reserves_months] ), "Current account, % GDP", AVERAGE ( CountryYear[current_account_pct_gdp] ) )
+		formatString: 0.0
+		displayFolder: 4 Countries
+		lineageTag: b35500c9-a529-5758-a167-28e2c431027c
+
+	measure 'T Ribbon' = "Ranking by year: " & SELECTEDVALUE ( 'Exposure measure'[Measure], "Gulf fuel, % GDP" )
+		displayFolder: 9 Titles
+		lineageTag: bb7dbefb-961f-521d-810e-adab145ebbe2
+
 	column Placeholder
 		dataType: string
 		isHidden
@@ -747,6 +757,4 @@ table _Measures
 				    Source = #table({"Placeholder"}, {})
 				in
 				    Source
-
-	annotation PBI_ResultType = Table
 

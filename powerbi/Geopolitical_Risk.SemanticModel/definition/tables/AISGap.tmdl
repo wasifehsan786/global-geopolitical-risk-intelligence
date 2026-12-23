@@ -8,26 +8,12 @@ table AISGap
 		summarizeBy: none
 		sourceColumn: window_start
 
-		variation Variation
-			isDefault
-			relationship: fce67893-c0d0-4e1a-b9bd-4d714b8be274
-			defaultHierarchy: LocalDateTable_b7e6a661-57bd-4d60-bc97-98e853f8734d.'Date Hierarchy'
-
-		annotation UnderlyingDateTimeDataType = Date
-
 	column window_end
 		dataType: dateTime
 		formatString: dd mmm yyyy
 		lineageTag: fd29b35c-401c-5029-91be-1c1a6b4e99f4
 		summarizeBy: none
 		sourceColumn: window_end
-
-		variation Variation
-			isDefault
-			relationship: caa96a47-b552-48d7-a699-70f0aba935ea
-			defaultHierarchy: LocalDateTable_1853f3e9-cbe2-45d4-98bb-d5faf50eb5b4.'Date Hierarchy'
-
-		annotation UnderlyingDateTimeDataType = Date
 
 	column reported_transits
 		dataType: int64
@@ -65,10 +51,8 @@ table AISGap
 		dataType: int64
 		formatString: 0
 		lineageTag: 5e2cece5-6efc-5c74-9638-461687a8b5de
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: days
-
-		annotation SummarizationSetBy = Automatic
 
 	column portwatch_transits
 		dataType: int64
@@ -81,28 +65,22 @@ table AISGap
 		dataType: double
 		formatString: #,0.0
 		lineageTag: 6bc249c8-78a1-53ec-9253-3b29a1f35492
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: reported_per_day
-
-		annotation SummarizationSetBy = Automatic
 
 	column portwatch_per_day
 		dataType: double
 		formatString: #,0.0
 		lineageTag: 20ec9721-f544-50a2-b090-45cc777934bd
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: portwatch_per_day
-
-		annotation SummarizationSetBy = Automatic
 
 	column portwatch_share_pct
 		dataType: double
 		formatString: 0
 		lineageTag: 0b91c49b-903b-50ca-b24a-5d53303d0cd2
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: portwatch_share_pct
-
-		annotation SummarizationSetBy = Automatic
 
 	column Window
 		dataType: string
@@ -121,6 +99,4 @@ table AISGap
 				    Add0 = Table.AddColumn(Typed, "Window", each Date.ToText([window_start], "d MMM") & (if [window_end] = [window_start] then "" else "–" & Date.ToText([window_end], "d MMM")), type text)
 				in
 				    Add0
-
-	annotation PBI_ResultType = Table
 

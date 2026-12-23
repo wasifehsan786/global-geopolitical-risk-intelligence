@@ -94,5 +94,5 @@ Trading days and months are counted as row numbers, not calendar days, so "20 tr
 
 **Reconciliation rule.** Same rows, columns and types; text, dates and flags identical; numbers equal to the 4th decimal. A planted error of 0.01 in one cell, one changed word or one missing row each stops the build (checked when the rule was written).
 
-**Where the two engines differ.** Month truncation, date differences and quoting of the column name `group`. Four small macros in `warehouse/macros/portable.sql` cover them. BigQuery also rejects the logarithm of a negative number where DuckDB returns NaN, so log returns across a non-positive price are set to blank explicitly in both.
+**Where the two engines differ.** Month truncation, date differences and quoting of the column name `group`. Four small macros in `warehouse/macros/portable.sql` cover them. BigQuery also reserves some words DuckDB allows as names (`GROUPS` failed the first BigQuery run as a CTE name), so names are kept neutral. BigQuery also rejects the logarithm of a negative number where DuckDB returns NaN, so log returns across a non-positive price are set to blank explicitly in both.
 

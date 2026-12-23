@@ -51,7 +51,7 @@ flowchart LR
   H --> I[Power BI]
 ```
 
-- **One set of SQL models, two engines.** The same dbt project targets Google BigQuery (free sandbox) and DuckDB. Small macros cover the few places where the two dialects differ (month truncation, date differences, quoting). Anyone can rebuild the whole warehouse locally without a Google account.
+- **One set of SQL models, two engines.** The same dbt project runs in Google BigQuery (free sandbox) and in DuckDB. In CI both pass all 102 steps (4 seeds, 11 views, 18 tables, 69 tests) and both reconcile with the Python build. Small macros cover the few places where the two dialects differ (month truncation, date differences, quoting). Anyone can rebuild the whole warehouse locally without a Google account.
 - **Layers:** staging views rename and type the raw tables; intermediate tables hold the 2023 chokepoint normal, numbered trading days with log returns, forward commodity changes and one exchange-rate series per country; marts are what the report reads.
 - **69 data tests** run with every build: unique keys at every layer, relationships between facts and dimensions, value ranges, and three checks on the data itself (every focus chokepoint has all 304 days of its 2023 normal; Hormuz traffic after the closure sits far below normal; every event since 2019 reaches a price move).
 - **Reconciliation:** each of the 13 SQL marts must equal an independent Python (Polars) build of the same table: same rows, columns and types, numbers equal to the 4th decimal. The build stops if one differs. Statistics that belong in Python (the Pakistan regressions with Newey-West errors) stay in Python.
@@ -99,7 +99,7 @@ GCP_PROJECT=<project id> python -m warehouse.run --target bigquery
 
 `data/raw` holds the snapshot the committed marts were built from (prices to 18 Dec 2026, ship transits to 13 Dec 2026), so every number can be rebuilt without calling an API.
 
-GitHub Actions, on every push: the tests, the full warehouse on DuckDB with its 69 data tests and the reconciliation, and a check that the committed marts are exactly what the warehouse produces. The same build runs on BigQuery once the project's three repository variables are set. On the 3rd of each month it downloads every source again, rebuilds through the warehouse and reports drift.
+GitHub Actions, on every push: the tests, the full warehouse on DuckDB with its 69 data tests and the reconciliation, and a check that the committed marts are exactly what the warehouse produces. On every push to main the same build also runs on BigQuery: raw tables loaded, dbt built and tested, marts reconciled with Python and checked against the committed files. On the 3rd of each month it downloads every source again, rebuilds through the warehouse and reports drift.
 
 ## Repository
 
